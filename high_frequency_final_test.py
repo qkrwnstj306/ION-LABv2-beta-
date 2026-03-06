@@ -237,7 +237,7 @@ def patch_decoder_resblocks_h_and_cnt_hf(unet, schedule, residuals_all, ratio=0.
                     # 2. 유사도를 기반으로 동적 가중치 계산 (1 - 유사도)
                     # 두 피처가 많이 다를수록 차이값(diff_weight)이 커짐
                     diff_weight = (1.0 - cos_sim).view(-1, 1, 1, 1).to(h_cnt.dtype)
-                    print(f"[DEBUG] diff_weight at t={t}, key={key_h}:", diff_weight.item())
+                    print(f"ratio = {ratio}, [DEBUG] diff_weight at t={t}, key={key_h}:", diff_weight.item())
                     
                     # 계산된 동적 가중치를 곱하여 적용
                     out_res = self.out_skip + self.out_h + (h_cnt_hf * diff_weight)

@@ -1,0 +1,936 @@
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/torchmetrics/utilities/imports.py:21: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Global seed set to 22
+Runtime resolution: H=768, W=768
+Loading model from /PROJECT/0325120118_A/sd_model/model.ckpt
+Global Step: 470000
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/urllib3/util/ssl_.py:260: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+  context = SSLContext(ssl_version or PROTOCOL_TLS)
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/urllib3/connection.py:407: DeprecationWarning: ssl.match_hostname() is deprecated
+  match_hostname(cert, asserted_hostname)
+DDIM timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+Loaded 3 samples from meta: /PROJECT/0325120118_A/dataset/nstyle_metafile/ar_meta.txt
+Processing image 1/3
+Iteration 0, CPU RAM: 4188.55 MB
+After loading, CPU RAM: 60160.06 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+Before inference, CPU RAM: 98715.67 MB
+Data shape for DDIM sampling is (1, 4, 96, 96), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]DDIM Sampler:   2%|▏         | 1/50 [00:00<00:33,  1.47it/s]ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_6_cnt_h: 0.026451706886291504
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_7_cnt_h: 0.033707499504089355
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_8_cnt_h: 0.024597465991973877
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_9_cnt_h: 0.0035265088081359863
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_10_cnt_h: 0.003949999809265137
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_11_cnt_h: 0.00024777650833129883
+DDIM Sampler:   4%|▍         | 2/50 [00:01<00:26,  1.80it/s]ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_6_cnt_h: 0.029991984367370605
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_7_cnt_h: 0.0378185510635376
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_8_cnt_h: 0.02724766731262207
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_9_cnt_h: 0.003951966762542725
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_10_cnt_h: 0.0041234493255615234
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_11_cnt_h: 0.00027751922607421875
+DDIM Sampler:   6%|▌         | 3/50 [00:01<00:24,  1.91it/s]ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_6_cnt_h: 0.034952521324157715
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_7_cnt_h: 0.04333758354187012
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_8_cnt_h: 0.031395018100738525
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_9_cnt_h: 0.004797518253326416
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_10_cnt_h: 0.0046849846839904785
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_11_cnt_h: 0.0003186464309692383
+DDIM Sampler:   8%|▊         | 4/50 [00:02<00:22,  2.03it/s]ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_6_cnt_h: 0.04041010141372681
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_7_cnt_h: 0.04970085620880127
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_8_cnt_h: 0.03569185733795166
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_9_cnt_h: 0.005540132522583008
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_10_cnt_h: 0.005045890808105469
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_11_cnt_h: 0.00036334991455078125
+DDIM Sampler:  10%|█         | 5/50 [00:02<00:21,  2.11it/s]ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_6_cnt_h: 0.05013680458068848
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_7_cnt_h: 0.05932354927062988
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_8_cnt_h: 0.04304492473602295
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_9_cnt_h: 0.00664210319519043
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_10_cnt_h: 0.005567789077758789
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_11_cnt_h: 0.00043213367462158203
+DDIM Sampler:  12%|█▏        | 6/50 [00:02<00:20,  2.13it/s]ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_6_cnt_h: 0.06661176681518555
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_7_cnt_h: 0.07231944799423218
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_8_cnt_h: 0.053972840309143066
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_9_cnt_h: 0.008021116256713867
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_10_cnt_h: 0.006244301795959473
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_11_cnt_h: 0.0005205273628234863
+DDIM Sampler:  14%|█▍        | 7/50 [00:03<00:19,  2.15it/s]ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_6_cnt_h: 0.08857512474060059
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_7_cnt_h: 0.08673727512359619
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_8_cnt_h: 0.06632733345031738
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_9_cnt_h: 0.009444177150726318
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_10_cnt_h: 0.007272958755493164
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_11_cnt_h: 0.000640869140625
+DDIM Sampler:  16%|█▌        | 8/50 [00:03<00:19,  2.18it/s]ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_6_cnt_h: 0.11145269870758057
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_7_cnt_h: 0.10177022218704224
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_8_cnt_h: 0.07749968767166138
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_9_cnt_h: 0.011318802833557129
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_10_cnt_h: 0.008790969848632812
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_11_cnt_h: 0.0007917881011962891
+DDIM Sampler:  18%|█▊        | 9/50 [00:04<00:18,  2.20it/s]ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_6_cnt_h: 0.12972456216812134
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_7_cnt_h: 0.11512285470962524
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_8_cnt_h: 0.0862194299697876
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_9_cnt_h: 0.013138175010681152
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_10_cnt_h: 0.010473012924194336
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_11_cnt_h: 0.0009978413581848145
+DDIM Sampler:  20%|██        | 10/50 [00:04<00:18,  2.17it/s]ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_6_cnt_h: 0.14423048496246338
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_7_cnt_h: 0.12654078006744385
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_8_cnt_h: 0.09353005886077881
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_9_cnt_h: 0.014946341514587402
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_10_cnt_h: 0.012308239936828613
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_11_cnt_h: 0.0012376904487609863
+DDIM Sampler:  22%|██▏       | 11/50 [00:05<00:17,  2.21it/s]ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_6_cnt_h: 0.15594512224197388
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_7_cnt_h: 0.13591039180755615
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_8_cnt_h: 0.09962105751037598
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_9_cnt_h: 0.01684439182281494
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_10_cnt_h: 0.014217257499694824
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_11_cnt_h: 0.0015197396278381348
+DDIM Sampler:  24%|██▍       | 12/50 [00:05<00:17,  2.21it/s]ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_6_cnt_h: 0.16618138551712036
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_7_cnt_h: 0.14379853010177612
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_8_cnt_h: 0.10522514581680298
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_9_cnt_h: 0.018764615058898926
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_10_cnt_h: 0.016214966773986816
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_11_cnt_h: 0.0018182992935180664
+DDIM Sampler:  26%|██▌       | 13/50 [00:06<00:16,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_6_cnt_h: 0.1754724383354187
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_7_cnt_h: 0.15060019493103027
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_8_cnt_h: 0.11146754026412964
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_9_cnt_h: 0.021107077598571777
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_10_cnt_h: 0.018642842769622803
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_11_cnt_h: 0.00220489501953125
+DDIM Sampler:  28%|██▊       | 14/50 [00:06<00:16,  2.23it/s]ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_6_cnt_h: 0.18411856889724731
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_7_cnt_h: 0.15777385234832764
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_8_cnt_h: 0.1185903549194336
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_9_cnt_h: 0.02389836311340332
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_10_cnt_h: 0.021669447422027588
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_11_cnt_h: 0.0026851892471313477
+DDIM Sampler:  30%|███       | 15/50 [00:07<00:15,  2.25it/s]ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_6_cnt_h: 0.19210284948349
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_7_cnt_h: 0.1675114631652832
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_8_cnt_h: 0.12660753726959229
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_9_cnt_h: 0.027666032314300537
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_10_cnt_h: 0.025851666927337646
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_11_cnt_h: 0.0033608675003051758
+DDIM Sampler:  32%|███▏      | 16/50 [00:07<00:15,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_6_cnt_h: 0.1988353729248047
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_7_cnt_h: 0.17924582958221436
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_8_cnt_h: 0.13656079769134521
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_9_cnt_h: 0.03240633010864258
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_10_cnt_h: 0.031037449836730957
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_11_cnt_h: 0.0041779279708862305
+DDIM Sampler:  34%|███▍      | 17/50 [00:07<00:14,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_6_cnt_h: 0.204143226146698
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_7_cnt_h: 0.18612337112426758
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_8_cnt_h: 0.14589965343475342
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_9_cnt_h: 0.03737211227416992
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_10_cnt_h: 0.035970985889434814
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_11_cnt_h: 0.005002856254577637
+DDIM Sampler:  36%|███▌      | 18/50 [00:08<00:14,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_6_cnt_h: 0.2085350751876831
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_7_cnt_h: 0.19110113382339478
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_8_cnt_h: 0.15305745601654053
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_9_cnt_h: 0.04231613874435425
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_10_cnt_h: 0.04025232791900635
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_11_cnt_h: 0.0058411359786987305
+DDIM Sampler:  38%|███▊      | 19/50 [00:08<00:13,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_6_cnt_h: 0.21163272857666016
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_7_cnt_h: 0.1971033811569214
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_8_cnt_h: 0.16001462936401367
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_9_cnt_h: 0.047736167907714844
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_10_cnt_h: 0.044812142848968506
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_11_cnt_h: 0.006805419921875
+DDIM Sampler:  40%|████      | 20/50 [00:09<00:13,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_6_cnt_h: 0.21517419815063477
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_7_cnt_h: 0.20430946350097656
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_8_cnt_h: 0.16772645711898804
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_9_cnt_h: 0.0539015531539917
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_10_cnt_h: 0.05024176836013794
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_11_cnt_h: 0.008002996444702148
+DDIM Sampler:  42%|████▏     | 21/50 [00:09<00:12,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_6_cnt_h: 0.22140800952911377
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_7_cnt_h: 0.2121267318725586
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_8_cnt_h: 0.17467409372329712
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_9_cnt_h: 0.05968344211578369
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_10_cnt_h: 0.0559120774269104
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_11_cnt_h: 0.009340226650238037
+DDIM Sampler:  44%|████▍     | 22/50 [00:10<00:12,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_6_cnt_h: 0.23058664798736572
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_7_cnt_h: 0.22304701805114746
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_8_cnt_h: 0.18316686153411865
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_9_cnt_h: 0.06596320867538452
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_10_cnt_h: 0.06185537576675415
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_11_cnt_h: 0.010874748229980469
+DDIM Sampler:  46%|████▌     | 23/50 [00:10<00:11,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_6_cnt_h: 0.2365579605102539
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_7_cnt_h: 0.23212194442749023
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_8_cnt_h: 0.19119518995285034
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_9_cnt_h: 0.07188308238983154
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_10_cnt_h: 0.06750667095184326
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_11_cnt_h: 0.012523412704467773
+DDIM Sampler:  48%|████▊     | 24/50 [00:10<00:11,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_6_cnt_h: 0.2469691038131714
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_7_cnt_h: 0.24207007884979248
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_8_cnt_h: 0.1999151110649109
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_9_cnt_h: 0.07788938283920288
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_10_cnt_h: 0.07343626022338867
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_11_cnt_h: 0.0143890380859375
+DDIM Sampler:  50%|█████     | 25/50 [00:11<00:10,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_6_cnt_h: 0.2617119550704956
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_7_cnt_h: 0.2533301115036011
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_8_cnt_h: 0.2092697024345398
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_9_cnt_h: 0.0842963457107544
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_10_cnt_h: 0.08019572496414185
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_11_cnt_h: 0.016552269458770752
+DDIM Sampler:  52%|█████▏    | 26/50 [00:11<00:10,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_6_cnt_h: 0.28505849838256836
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_7_cnt_h: 0.26952314376831055
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_8_cnt_h: 0.22285574674606323
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_9_cnt_h: 0.09204047918319702
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_10_cnt_h: 0.08878576755523682
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_11_cnt_h: 0.019145727157592773
+DDIM Sampler:  54%|█████▍    | 27/50 [00:12<00:10,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_6_cnt_h: 0.3067326545715332
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_7_cnt_h: 0.28408586978912354
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_8_cnt_h: 0.23434484004974365
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_9_cnt_h: 0.09864211082458496
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_10_cnt_h: 0.09654498100280762
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_11_cnt_h: 0.02193748950958252
+DDIM Sampler:  56%|█████▌    | 28/50 [00:12<00:09,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_6_cnt_h: 0.32226723432540894
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_7_cnt_h: 0.2948928475379944
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_8_cnt_h: 0.24285888671875
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_9_cnt_h: 0.10426115989685059
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_10_cnt_h: 0.10351890325546265
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_11_cnt_h: 0.02493906021118164
+DDIM Sampler:  58%|█████▊    | 29/50 [00:13<00:09,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_6_cnt_h: 0.3335532546043396
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_7_cnt_h: 0.30354154109954834
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_8_cnt_h: 0.24942660331726074
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_9_cnt_h: 0.10933315753936768
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_10_cnt_h: 0.11016249656677246
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_11_cnt_h: 0.02820730209350586
+DDIM Sampler:  60%|██████    | 30/50 [00:13<00:08,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_6_cnt_h: 0.34170007705688477
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_7_cnt_h: 0.3106015920639038
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_8_cnt_h: 0.2547287344932556
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_9_cnt_h: 0.1141287088394165
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_10_cnt_h: 0.11691319942474365
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_11_cnt_h: 0.031872451305389404
+DDIM Sampler:  62%|██████▏   | 31/50 [00:14<00:08,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_6_cnt_h: 0.34727799892425537
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_7_cnt_h: 0.3156135082244873
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_8_cnt_h: 0.2587003707885742
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_9_cnt_h: 0.11845129728317261
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_10_cnt_h: 0.12325179576873779
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_11_cnt_h: 0.035814881324768066
+DDIM Sampler:  64%|██████▍   | 32/50 [00:14<00:07,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_6_cnt_h: 0.35312747955322266
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_7_cnt_h: 0.3200814127922058
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_8_cnt_h: 0.2625599503517151
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_9_cnt_h: 0.12250471115112305
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_10_cnt_h: 0.12955808639526367
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_11_cnt_h: 0.040146827697753906
+DDIM Sampler:  66%|██████▌   | 33/50 [00:14<00:07,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_6_cnt_h: 0.35900747776031494
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_7_cnt_h: 0.32363229990005493
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_8_cnt_h: 0.2659107446670532
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_9_cnt_h: 0.12623822689056396
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_10_cnt_h: 0.13550066947937012
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_11_cnt_h: 0.044844090938568115
+DDIM Sampler:  68%|██████▊   | 34/50 [00:15<00:06,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_6_cnt_h: 0.3641660213470459
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_7_cnt_h: 0.32614314556121826
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_8_cnt_h: 0.2691347599029541
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_9_cnt_h: 0.13004791736602783
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_10_cnt_h: 0.14187180995941162
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_11_cnt_h: 0.05006051063537598
+DDIM Sampler:  70%|███████   | 35/50 [00:15<00:06,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_6_cnt_h: 0.3681870698928833
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_7_cnt_h: 0.3277406692504883
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_8_cnt_h: 0.27230292558670044
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_9_cnt_h: 0.13415312767028809
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_10_cnt_h: 0.14846289157867432
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_11_cnt_h: 0.05587261915206909
+DDIM Sampler:  72%|███████▏  | 36/50 [00:16<00:06,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_6_cnt_h: 0.3713839054107666
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_7_cnt_h: 0.3290144205093384
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_8_cnt_h: 0.2758086919784546
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_9_cnt_h: 0.13871145248413086
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_10_cnt_h: 0.15535753965377808
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_11_cnt_h: 0.06229943037033081
+DDIM Sampler:  74%|███████▍  | 37/50 [00:16<00:05,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_6_cnt_h: 0.3743634819984436
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_7_cnt_h: 0.3306417465209961
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_8_cnt_h: 0.2798093557357788
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_9_cnt_h: 0.14360308647155762
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_10_cnt_h: 0.16241836547851562
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_11_cnt_h: 0.0692816972732544
+DDIM Sampler:  76%|███████▌  | 38/50 [00:17<00:05,  2.20it/s]ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_6_cnt_h: 0.37724512815475464
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_7_cnt_h: 0.332422137260437
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_8_cnt_h: 0.2840818166732788
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_9_cnt_h: 0.14895927906036377
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_10_cnt_h: 0.16976940631866455
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_11_cnt_h: 0.07691240310668945
+DDIM Sampler:  78%|███████▊  | 39/50 [00:17<00:05,  2.20it/s]ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_6_cnt_h: 0.380265474319458
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_7_cnt_h: 0.33412444591522217
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_8_cnt_h: 0.288124680519104
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_9_cnt_h: 0.15444839000701904
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_10_cnt_h: 0.17735755443572998
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_11_cnt_h: 0.08511221408843994
+DDIM Sampler:  80%|████████  | 40/50 [00:18<00:04,  2.23it/s]ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_6_cnt_h: 0.3833967447280884
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_7_cnt_h: 0.33546948432922363
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_8_cnt_h: 0.29194176197052
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_9_cnt_h: 0.16008979082107544
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_10_cnt_h: 0.18464422225952148
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_11_cnt_h: 0.09387397766113281
+DDIM Sampler:  82%|████████▏ | 41/50 [00:18<00:04,  2.25it/s]ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_6_cnt_h: 0.3866373300552368
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_7_cnt_h: 0.33659827709198
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_8_cnt_h: 0.295565128326416
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_9_cnt_h: 0.16558337211608887
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_10_cnt_h: 0.19153296947479248
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_11_cnt_h: 0.1030205488204956
+DDIM Sampler:  84%|████████▍ | 42/50 [00:18<00:03,  2.23it/s]ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_6_cnt_h: 0.38955414295196533
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_7_cnt_h: 0.3371031880378723
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_8_cnt_h: 0.2984219193458557
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_9_cnt_h: 0.17086255550384521
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_10_cnt_h: 0.1978212594985962
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_11_cnt_h: 0.11257970333099365
+DDIM Sampler:  86%|████████▌ | 43/50 [00:19<00:03,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_6_cnt_h: 0.3918391466140747
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_7_cnt_h: 0.3370617628097534
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_8_cnt_h: 0.2999357581138611
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_9_cnt_h: 0.17572200298309326
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_10_cnt_h: 0.20317018032073975
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_11_cnt_h: 0.12217354774475098
+DDIM Sampler:  88%|████████▊ | 44/50 [00:19<00:02,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_6_cnt_h: 0.3937954902648926
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_7_cnt_h: 0.33679306507110596
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_8_cnt_h: 0.3005863428115845
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_9_cnt_h: 0.1803174614906311
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_10_cnt_h: 0.20794212818145752
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_11_cnt_h: 0.13206970691680908
+DDIM Sampler:  90%|█████████ | 45/50 [00:20<00:02,  2.25it/s]ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_6_cnt_h: 0.39460742473602295
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_7_cnt_h: 0.3352982997894287
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_8_cnt_h: 0.2995603680610657
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_9_cnt_h: 0.18430107831954956
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_10_cnt_h: 0.21141541004180908
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_11_cnt_h: 0.14171206951141357
+DDIM Sampler:  92%|█████████▏| 46/50 [00:20<00:01,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_6_cnt_h: 0.39396166801452637
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_7_cnt_h: 0.33218324184417725
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_8_cnt_h: 0.29745161533355713
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_9_cnt_h: 0.18836551904678345
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_10_cnt_h: 0.2143855094909668
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_11_cnt_h: 0.1514391303062439
+DDIM Sampler:  94%|█████████▍| 47/50 [00:21<00:01,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_6_cnt_h: 0.3913456201553345
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_7_cnt_h: 0.32663166522979736
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_8_cnt_h: 0.2938991189002991
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_9_cnt_h: 0.19229525327682495
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_10_cnt_h: 0.21583914756774902
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_11_cnt_h: 0.1609739065170288
+DDIM Sampler:  96%|█████████▌| 48/50 [00:21<00:00,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_6_cnt_h: 0.3858174681663513
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_7_cnt_h: 0.31762605905532837
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_8_cnt_h: 0.28737735748291016
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_9_cnt_h: 0.1969037652015686
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_10_cnt_h: 0.2165142297744751
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_11_cnt_h: 0.17185556888580322
+DDIM Sampler:  98%|█████████▊| 49/50 [00:21<00:00,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_6_cnt_h: 0.3751904368400574
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_7_cnt_h: 0.30688703060150146
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_8_cnt_h: 0.2866988778114319
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_9_cnt_h: 0.21302765607833862
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_10_cnt_h: 0.229448139667511
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_11_cnt_h: 0.23242533206939697
+DDIM Sampler: 100%|██████████| 50/50 [00:22<00:00,  2.28it/s]DDIM Sampler: 100%|██████████| 50/50 [00:22<00:00,  2.23it/s]
+Processing image 2/3
+Iteration 1, CPU RAM: 9980.21 MB
+After loading, CPU RAM: 68538.75 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+Before inference, CPU RAM: 96693.08 MB
+Data shape for DDIM sampling is (1, 4, 96, 96), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]DDIM Sampler:   2%|▏         | 1/50 [00:00<00:21,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_6_cnt_h: 0.20796453952789307
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_7_cnt_h: 0.15450292825698853
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_8_cnt_h: 0.12980937957763672
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_9_cnt_h: 0.028245389461517334
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_10_cnt_h: 0.016811132431030273
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_11_cnt_h: 0.0008644461631774902
+DDIM Sampler:   4%|▍         | 2/50 [00:00<00:20,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_6_cnt_h: 0.23498880863189697
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_7_cnt_h: 0.17031502723693848
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_8_cnt_h: 0.14991146326065063
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_9_cnt_h: 0.034130215644836426
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_10_cnt_h: 0.020001351833343506
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_11_cnt_h: 0.001081705093383789
+DDIM Sampler:   6%|▌         | 3/50 [00:01<00:20,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_6_cnt_h: 0.2568098306655884
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_7_cnt_h: 0.18359243869781494
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_8_cnt_h: 0.16720592975616455
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_9_cnt_h: 0.037911415100097656
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_10_cnt_h: 0.022781670093536377
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_11_cnt_h: 0.0012841224670410156
+DDIM Sampler:   8%|▊         | 4/50 [00:01<00:20,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_6_cnt_h: 0.276547908782959
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_7_cnt_h: 0.19677233695983887
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_8_cnt_h: 0.18398970365524292
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_9_cnt_h: 0.041333913803100586
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_10_cnt_h: 0.025782108306884766
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_11_cnt_h: 0.0015192627906799316
+DDIM Sampler:  10%|█         | 5/50 [00:02<00:20,  2.22it/s]ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_6_cnt_h: 0.2948365807533264
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_7_cnt_h: 0.21012985706329346
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_8_cnt_h: 0.20140671730041504
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_9_cnt_h: 0.045447468757629395
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_10_cnt_h: 0.029475927352905273
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_11_cnt_h: 0.0018441081047058105
+DDIM Sampler:  12%|█▏        | 6/50 [00:02<00:19,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_6_cnt_h: 0.3041033148765564
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_7_cnt_h: 0.21724021434783936
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_8_cnt_h: 0.21380674839019775
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_9_cnt_h: 0.04801619052886963
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_10_cnt_h: 0.032891154289245605
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_11_cnt_h: 0.002165555953979492
+DDIM Sampler:  14%|█▍        | 7/50 [00:03<00:18,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_6_cnt_h: 0.3121556043624878
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_7_cnt_h: 0.2242203950881958
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_8_cnt_h: 0.225699782371521
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_9_cnt_h: 0.0500408411026001
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_10_cnt_h: 0.03653305768966675
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_11_cnt_h: 0.0025418996810913086
+DDIM Sampler:  16%|█▌        | 8/50 [00:03<00:18,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_6_cnt_h: 0.312915563583374
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_7_cnt_h: 0.22724682092666626
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_8_cnt_h: 0.23115992546081543
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_9_cnt_h: 0.0497857928276062
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_10_cnt_h: 0.03942155838012695
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_11_cnt_h: 0.002958059310913086
+DDIM Sampler:  18%|█▊        | 9/50 [00:03<00:17,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_6_cnt_h: 0.30482596158981323
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_7_cnt_h: 0.22329413890838623
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_8_cnt_h: 0.2280963659286499
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_9_cnt_h: 0.04794961214065552
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_10_cnt_h: 0.041717588901519775
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_11_cnt_h: 0.003431975841522217
+DDIM Sampler:  20%|██        | 10/50 [00:04<00:17,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_6_cnt_h: 0.2988547086715698
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_7_cnt_h: 0.22056275606155396
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_8_cnt_h: 0.22424542903900146
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_9_cnt_h: 0.046272993087768555
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_10_cnt_h: 0.04372298717498779
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_11_cnt_h: 0.003967404365539551
+DDIM Sampler:  22%|██▏       | 11/50 [00:04<00:17,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_6_cnt_h: 0.2985647916793823
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_7_cnt_h: 0.2225605845451355
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_8_cnt_h: 0.2243463397026062
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_9_cnt_h: 0.046668291091918945
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_10_cnt_h: 0.046456754207611084
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_11_cnt_h: 0.004624783992767334
+DDIM Sampler:  24%|██▍       | 12/50 [00:05<00:16,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_6_cnt_h: 0.2965548038482666
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_7_cnt_h: 0.22558563947677612
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_8_cnt_h: 0.2261519432067871
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_9_cnt_h: 0.04955399036407471
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_10_cnt_h: 0.04995536804199219
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_11_cnt_h: 0.005366146564483643
+DDIM Sampler:  26%|██▌       | 13/50 [00:05<00:16,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_6_cnt_h: 0.2924531102180481
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_7_cnt_h: 0.2305399775505066
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_8_cnt_h: 0.23262226581573486
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_9_cnt_h: 0.05594831705093384
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_10_cnt_h: 0.05608546733856201
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_11_cnt_h: 0.006369531154632568
+DDIM Sampler:  28%|██▊       | 14/50 [00:06<00:15,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_6_cnt_h: 0.2878779172897339
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_7_cnt_h: 0.2373359203338623
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_8_cnt_h: 0.24169284105300903
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_9_cnt_h: 0.06464815139770508
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_10_cnt_h: 0.06512188911437988
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_11_cnt_h: 0.0075577497482299805
+DDIM Sampler:  30%|███       | 15/50 [00:06<00:15,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_6_cnt_h: 0.28673458099365234
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_7_cnt_h: 0.24609267711639404
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_8_cnt_h: 0.25315380096435547
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_9_cnt_h: 0.07432055473327637
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_10_cnt_h: 0.07726311683654785
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_11_cnt_h: 0.009103894233703613
+DDIM Sampler:  32%|███▏      | 16/50 [00:07<00:14,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_6_cnt_h: 0.29164648056030273
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_7_cnt_h: 0.2588310241699219
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_8_cnt_h: 0.26682066917419434
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_9_cnt_h: 0.0844883918762207
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_10_cnt_h: 0.09026551246643066
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_11_cnt_h: 0.011032283306121826
+DDIM Sampler:  34%|███▍      | 17/50 [00:07<00:14,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_6_cnt_h: 0.30469250679016113
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_7_cnt_h: 0.2759820222854614
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_8_cnt_h: 0.28409910202026367
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_9_cnt_h: 0.09567022323608398
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_10_cnt_h: 0.10269594192504883
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_11_cnt_h: 0.013296127319335938
+DDIM Sampler:  36%|███▌      | 18/50 [00:07<00:13,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_6_cnt_h: 0.32881927490234375
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_7_cnt_h: 0.29691123962402344
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_8_cnt_h: 0.30443650484085083
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_9_cnt_h: 0.10988128185272217
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_10_cnt_h: 0.11671477556228638
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_11_cnt_h: 0.015982329845428467
+DDIM Sampler:  38%|███▊      | 19/50 [00:08<00:13,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_6_cnt_h: 0.3485358953475952
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_7_cnt_h: 0.31391429901123047
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_8_cnt_h: 0.32323378324508667
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_9_cnt_h: 0.12483525276184082
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_10_cnt_h: 0.13058185577392578
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_11_cnt_h: 0.01883518695831299
+DDIM Sampler:  40%|████      | 20/50 [00:08<00:12,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_6_cnt_h: 0.36395907402038574
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_7_cnt_h: 0.32813119888305664
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_8_cnt_h: 0.3417329788208008
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_9_cnt_h: 0.1379421353340149
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_10_cnt_h: 0.1439642310142517
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_11_cnt_h: 0.02201676368713379
+DDIM Sampler:  42%|████▏     | 21/50 [00:09<00:12,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_6_cnt_h: 0.3820415735244751
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_7_cnt_h: 0.3427671194076538
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_8_cnt_h: 0.35723674297332764
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_9_cnt_h: 0.14874249696731567
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_10_cnt_h: 0.15626269578933716
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_11_cnt_h: 0.02553504705429077
+DDIM Sampler:  44%|████▍     | 22/50 [00:09<00:12,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_6_cnt_h: 0.39828455448150635
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_7_cnt_h: 0.35655343532562256
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_8_cnt_h: 0.37007927894592285
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_9_cnt_h: 0.15812408924102783
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_10_cnt_h: 0.16881006956100464
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_11_cnt_h: 0.029577136039733887
+DDIM Sampler:  46%|████▌     | 23/50 [00:10<00:11,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_6_cnt_h: 0.4135023355484009
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_7_cnt_h: 0.36828458309173584
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_8_cnt_h: 0.3804638385772705
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_9_cnt_h: 0.16661423444747925
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_10_cnt_h: 0.1809607744216919
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_11_cnt_h: 0.03405952453613281
+DDIM Sampler:  48%|████▊     | 24/50 [00:10<00:11,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_6_cnt_h: 0.4259219765663147
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_7_cnt_h: 0.3787378668785095
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_8_cnt_h: 0.39068496227264404
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_9_cnt_h: 0.17472869157791138
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_10_cnt_h: 0.19287526607513428
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_11_cnt_h: 0.03892815113067627
+DDIM Sampler:  50%|█████     | 25/50 [00:10<00:10,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_6_cnt_h: 0.4334692358970642
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_7_cnt_h: 0.38626015186309814
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_8_cnt_h: 0.3982890844345093
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_9_cnt_h: 0.18148529529571533
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_10_cnt_h: 0.20308351516723633
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_11_cnt_h: 0.04417252540588379
+DDIM Sampler:  52%|█████▏    | 26/50 [00:11<00:10,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_6_cnt_h: 0.4368804097175598
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_7_cnt_h: 0.3911476135253906
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_8_cnt_h: 0.403303861618042
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_9_cnt_h: 0.1866251826286316
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_10_cnt_h: 0.21169644594192505
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_11_cnt_h: 0.04988300800323486
+DDIM Sampler:  54%|█████▍    | 27/50 [00:11<00:09,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_6_cnt_h: 0.43741941452026367
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_7_cnt_h: 0.39402925968170166
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_8_cnt_h: 0.40672457218170166
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_9_cnt_h: 0.19085288047790527
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_10_cnt_h: 0.22016680240631104
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_11_cnt_h: 0.05624794960021973
+DDIM Sampler:  56%|█████▌    | 28/50 [00:12<00:09,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_6_cnt_h: 0.4368579387664795
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_7_cnt_h: 0.39561188220977783
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_8_cnt_h: 0.40996748208999634
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_9_cnt_h: 0.19516539573669434
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_10_cnt_h: 0.22885489463806152
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_11_cnt_h: 0.06330615282058716
+DDIM Sampler:  58%|█████▊    | 29/50 [00:12<00:09,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_6_cnt_h: 0.43856269121170044
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_7_cnt_h: 0.3976479768753052
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_8_cnt_h: 0.4143800735473633
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_9_cnt_h: 0.1998336911201477
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_10_cnt_h: 0.23779529333114624
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_11_cnt_h: 0.07093000411987305
+DDIM Sampler:  60%|██████    | 30/50 [00:13<00:08,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_6_cnt_h: 0.4415435194969177
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_7_cnt_h: 0.40011435747146606
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_8_cnt_h: 0.41961240768432617
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_9_cnt_h: 0.2041696310043335
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_10_cnt_h: 0.24617457389831543
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_11_cnt_h: 0.07923543453216553
+DDIM Sampler:  62%|██████▏   | 31/50 [00:13<00:08,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_6_cnt_h: 0.4457160234451294
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_7_cnt_h: 0.40244877338409424
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_8_cnt_h: 0.4245731234550476
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_9_cnt_h: 0.20809072256088257
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_10_cnt_h: 0.25277286767959595
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_11_cnt_h: 0.08817720413208008
+DDIM Sampler:  64%|██████▍   | 32/50 [00:13<00:07,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_6_cnt_h: 0.45133131742477417
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_7_cnt_h: 0.4053109884262085
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_8_cnt_h: 0.4306620955467224
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_9_cnt_h: 0.21275198459625244
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_10_cnt_h: 0.259691059589386
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_11_cnt_h: 0.09817814826965332
+DDIM Sampler:  66%|██████▌   | 33/50 [00:14<00:07,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_6_cnt_h: 0.4590446949005127
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_7_cnt_h: 0.40888702869415283
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_8_cnt_h: 0.43674516677856445
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_9_cnt_h: 0.21768450736999512
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_10_cnt_h: 0.2656962275505066
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_11_cnt_h: 0.10894322395324707
+DDIM Sampler:  68%|██████▊   | 34/50 [00:14<00:06,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_6_cnt_h: 0.4674711227416992
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_7_cnt_h: 0.4129180908203125
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_8_cnt_h: 0.44288355112075806
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_9_cnt_h: 0.2230452299118042
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_10_cnt_h: 0.2716389298439026
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_11_cnt_h: 0.12057340145111084
+DDIM Sampler:  70%|███████   | 35/50 [00:15<00:06,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_6_cnt_h: 0.4750072956085205
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_7_cnt_h: 0.4175732135772705
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_8_cnt_h: 0.44899702072143555
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_9_cnt_h: 0.22849130630493164
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_10_cnt_h: 0.2775665521621704
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_11_cnt_h: 0.1330646276473999
+DDIM Sampler:  72%|███████▏  | 36/50 [00:15<00:06,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_6_cnt_h: 0.4797157645225525
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_7_cnt_h: 0.42091619968414307
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_8_cnt_h: 0.4536203145980835
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_9_cnt_h: 0.23360323905944824
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_10_cnt_h: 0.2829030156135559
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_11_cnt_h: 0.1463017463684082
+DDIM Sampler:  74%|███████▍  | 37/50 [00:16<00:05,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_6_cnt_h: 0.48230040073394775
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_7_cnt_h: 0.4232097864151001
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_8_cnt_h: 0.4573502540588379
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_9_cnt_h: 0.23839741945266724
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_10_cnt_h: 0.28799551725387573
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_11_cnt_h: 0.16020572185516357
+DDIM Sampler:  76%|███████▌  | 38/50 [00:16<00:05,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_6_cnt_h: 0.4833686351776123
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_7_cnt_h: 0.4245939254760742
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_8_cnt_h: 0.4596019983291626
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_9_cnt_h: 0.24238085746765137
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_10_cnt_h: 0.2920544147491455
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_11_cnt_h: 0.17425739765167236
+DDIM Sampler:  78%|███████▊  | 39/50 [00:16<00:04,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_6_cnt_h: 0.4827120304107666
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_7_cnt_h: 0.4248496890068054
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_8_cnt_h: 0.4606279730796814
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_9_cnt_h: 0.24567770957946777
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_10_cnt_h: 0.295163631439209
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_11_cnt_h: 0.18860357999801636
+DDIM Sampler:  80%|████████  | 40/50 [00:17<00:04,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_6_cnt_h: 0.4798041582107544
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_7_cnt_h: 0.4236838221549988
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_8_cnt_h: 0.4607396125793457
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_9_cnt_h: 0.2485140562057495
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_10_cnt_h: 0.29776179790496826
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_11_cnt_h: 0.2029634714126587
+DDIM Sampler:  82%|████████▏ | 41/50 [00:17<00:03,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_6_cnt_h: 0.47520911693573
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_7_cnt_h: 0.42137956619262695
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_8_cnt_h: 0.46041035652160645
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_9_cnt_h: 0.2511664628982544
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_10_cnt_h: 0.2999767065048218
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_11_cnt_h: 0.21778738498687744
+DDIM Sampler:  84%|████████▍ | 42/50 [00:18<00:03,  2.28it/s]ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_6_cnt_h: 0.46888405084609985
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_7_cnt_h: 0.4182990789413452
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_8_cnt_h: 0.46016544103622437
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_9_cnt_h: 0.25365573167800903
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_10_cnt_h: 0.30166053771972656
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_11_cnt_h: 0.23245155811309814
+DDIM Sampler:  86%|████████▌ | 43/50 [00:18<00:03,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_6_cnt_h: 0.4620187282562256
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_7_cnt_h: 0.415092408657074
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_8_cnt_h: 0.4594760537147522
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_9_cnt_h: 0.25660818815231323
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_10_cnt_h: 0.30332016944885254
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_11_cnt_h: 0.24732136726379395
+DDIM Sampler:  88%|████████▊ | 44/50 [00:19<00:02,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_6_cnt_h: 0.45309239625930786
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_7_cnt_h: 0.41137123107910156
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_8_cnt_h: 0.45798635482788086
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_9_cnt_h: 0.2598707675933838
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_10_cnt_h: 0.305029034614563
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_11_cnt_h: 0.26208579540252686
+DDIM Sampler:  90%|█████████ | 45/50 [00:19<00:02,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_6_cnt_h: 0.44235241413116455
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_7_cnt_h: 0.4055667519569397
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_8_cnt_h: 0.4545295238494873
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_9_cnt_h: 0.26247841119766235
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_10_cnt_h: 0.3055574893951416
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_11_cnt_h: 0.27616918087005615
+DDIM Sampler:  92%|█████████▏| 46/50 [00:20<00:01,  2.30it/s]ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_6_cnt_h: 0.4311542510986328
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_7_cnt_h: 0.39743614196777344
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_8_cnt_h: 0.4484647512435913
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_9_cnt_h: 0.2646244764328003
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_10_cnt_h: 0.30528146028518677
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_11_cnt_h: 0.289652943611145
+DDIM Sampler:  94%|█████████▍| 47/50 [00:20<00:01,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_6_cnt_h: 0.41945189237594604
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_7_cnt_h: 0.3861711621284485
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_8_cnt_h: 0.43950170278549194
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_9_cnt_h: 0.2665126323699951
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_10_cnt_h: 0.30361759662628174
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_11_cnt_h: 0.30284297466278076
+DDIM Sampler:  96%|█████████▌| 48/50 [00:20<00:00,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_6_cnt_h: 0.4051685929298401
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_7_cnt_h: 0.3710171580314636
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_8_cnt_h: 0.42628878355026245
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_9_cnt_h: 0.26885759830474854
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_10_cnt_h: 0.300814688205719
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_11_cnt_h: 0.3170199394226074
+DDIM Sampler:  98%|█████████▊| 49/50 [00:21<00:00,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_6_cnt_h: 0.3846508264541626
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_7_cnt_h: 0.35409021377563477
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_8_cnt_h: 0.4142996072769165
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_9_cnt_h: 0.28030920028686523
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_10_cnt_h: 0.3052785396575928
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_11_cnt_h: 0.36798936128616333
+DDIM Sampler: 100%|██████████| 50/50 [00:21<00:00,  2.28it/s]DDIM Sampler: 100%|██████████| 50/50 [00:21<00:00,  2.29it/s]
+Processing image 3/3
+Iteration 2, CPU RAM: 9989.05 MB
+After loading, CPU RAM: 61933.01 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+Before inference, CPU RAM: 93326.00 MB
+Data shape for DDIM sampling is (1, 4, 96, 96), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]DDIM Sampler:   2%|▏         | 1/50 [00:00<00:21,  2.27it/s]ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_6_cnt_h: 0.22904598712921143
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_7_cnt_h: 0.1594821810722351
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_8_cnt_h: 0.13504630327224731
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_9_cnt_h: 0.012947499752044678
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_10_cnt_h: 0.014463365077972412
+ratio = 0.3, [DEBUG] diff_weight at t=1, key=output_block_11_cnt_h: 0.0006877779960632324
+DDIM Sampler:   4%|▍         | 2/50 [00:00<00:21,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_6_cnt_h: 0.33175766468048096
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_7_cnt_h: 0.20976603031158447
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_8_cnt_h: 0.17080426216125488
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_9_cnt_h: 0.018047094345092773
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_10_cnt_h: 0.01838374137878418
+ratio = 0.3, [DEBUG] diff_weight at t=21, key=output_block_11_cnt_h: 0.0008571743965148926
+DDIM Sampler:   6%|▌         | 3/50 [00:01<00:21,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_6_cnt_h: 0.4155052900314331
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_7_cnt_h: 0.2768024206161499
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_8_cnt_h: 0.2144535779953003
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_9_cnt_h: 0.025968194007873535
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_10_cnt_h: 0.027955174446105957
+ratio = 0.3, [DEBUG] diff_weight at t=41, key=output_block_11_cnt_h: 0.0012562274932861328
+DDIM Sampler:   8%|▊         | 4/50 [00:01<00:20,  2.25it/s]ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_6_cnt_h: 0.4676082134246826
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_7_cnt_h: 0.3182554244995117
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_8_cnt_h: 0.2553882598876953
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_9_cnt_h: 0.03003108501434326
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_10_cnt_h: 0.03535038232803345
+ratio = 0.3, [DEBUG] diff_weight at t=61, key=output_block_11_cnt_h: 0.0016208887100219727
+DDIM Sampler:  10%|█         | 5/50 [00:02<00:20,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_6_cnt_h: 0.49334776401519775
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_7_cnt_h: 0.3487292528152466
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_8_cnt_h: 0.2868039011955261
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_9_cnt_h: 0.03629171848297119
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_10_cnt_h: 0.04213058948516846
+ratio = 0.3, [DEBUG] diff_weight at t=81, key=output_block_11_cnt_h: 0.002060532569885254
+DDIM Sampler:  12%|█▏        | 6/50 [00:02<00:19,  2.24it/s]ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_6_cnt_h: 0.49134236574172974
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_7_cnt_h: 0.35658693313598633
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_8_cnt_h: 0.3004666566848755
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_9_cnt_h: 0.041450321674346924
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_10_cnt_h: 0.04940640926361084
+ratio = 0.3, [DEBUG] diff_weight at t=101, key=output_block_11_cnt_h: 0.0024911165237426758
+DDIM Sampler:  14%|█▍        | 7/50 [00:03<00:19,  2.26it/s]ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_6_cnt_h: 0.48659300804138184
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_7_cnt_h: 0.35816216468811035
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_8_cnt_h: 0.3106881380081177
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_9_cnt_h: 0.04690992832183838
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_10_cnt_h: 0.05590945482254028
+ratio = 0.3, [DEBUG] diff_weight at t=121, key=output_block_11_cnt_h: 0.0029141902923583984
+DDIM Sampler:  16%|█▌        | 8/50 [00:03<00:18,  2.29it/s]ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_6_cnt_h: 0.4758765697479248
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_7_cnt_h: 0.35086536407470703
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_8_cnt_h: 0.31252413988113403
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_9_cnt_h: 0.05201619863510132
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_10_cnt_h: 0.06037932634353638
+ratio = 0.3, [DEBUG] diff_weight at t=141, key=output_block_11_cnt_h: 0.0032727718353271484
+DDIM Sampler:  18%|█▊        | 9/50 [00:03<00:17,  2.31it/s]ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_6_cnt_h: 0.462354838848114
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_7_cnt_h: 0.3336522579193115
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_8_cnt_h: 0.30269259214401245
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_9_cnt_h: 0.05741763114929199
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_10_cnt_h: 0.06350898742675781
+ratio = 0.3, [DEBUG] diff_weight at t=161, key=output_block_11_cnt_h: 0.003585636615753174
+DDIM Sampler:  20%|██        | 10/50 [00:04<00:17,  2.32it/s]ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_6_cnt_h: 0.4513842463493347
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_7_cnt_h: 0.32407617568969727
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_8_cnt_h: 0.2975095510482788
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_9_cnt_h: 0.06638747453689575
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_10_cnt_h: 0.07673633098602295
+ratio = 0.3, [DEBUG] diff_weight at t=181, key=output_block_11_cnt_h: 0.004129648208618164
+DDIM Sampler:  22%|██▏       | 11/50 [00:04<00:16,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_6_cnt_h: 0.46098577976226807
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_7_cnt_h: 0.33392345905303955
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_8_cnt_h: 0.30566155910491943
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_9_cnt_h: 0.08099877834320068
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_10_cnt_h: 0.11400997638702393
+ratio = 0.3, [DEBUG] diff_weight at t=201, key=output_block_11_cnt_h: 0.005365252494812012
+DDIM Sampler:  24%|██▍       | 12/50 [00:05<00:16,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_6_cnt_h: 0.4735668897628784
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_7_cnt_h: 0.33475273847579956
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_8_cnt_h: 0.31240278482437134
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_9_cnt_h: 0.09475570917129517
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_10_cnt_h: 0.1289864182472229
+ratio = 0.3, [DEBUG] diff_weight at t=221, key=output_block_11_cnt_h: 0.006481945514678955
+DDIM Sampler:  26%|██▌       | 13/50 [00:05<00:15,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_6_cnt_h: 0.4856060743331909
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_7_cnt_h: 0.3282390236854553
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_8_cnt_h: 0.31342267990112305
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_9_cnt_h: 0.10276550054550171
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_10_cnt_h: 0.1211814284324646
+ratio = 0.3, [DEBUG] diff_weight at t=241, key=output_block_11_cnt_h: 0.0072252750396728516
+DDIM Sampler:  28%|██▊       | 14/50 [00:06<00:15,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_6_cnt_h: 0.4996464252471924
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_7_cnt_h: 0.32916688919067383
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_8_cnt_h: 0.3227071762084961
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_9_cnt_h: 0.11316502094268799
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_10_cnt_h: 0.11591029167175293
+ratio = 0.3, [DEBUG] diff_weight at t=261, key=output_block_11_cnt_h: 0.008236289024353027
+DDIM Sampler:  30%|███       | 15/50 [00:06<00:15,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_6_cnt_h: 0.5273119211196899
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_7_cnt_h: 0.3401499390602112
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_8_cnt_h: 0.3438703417778015
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_9_cnt_h: 0.12605178356170654
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_10_cnt_h: 0.12148857116699219
+ratio = 0.3, [DEBUG] diff_weight at t=281, key=output_block_11_cnt_h: 0.009757518768310547
+DDIM Sampler:  32%|███▏      | 16/50 [00:06<00:14,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_6_cnt_h: 0.5559985637664795
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_7_cnt_h: 0.3523995876312256
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_8_cnt_h: 0.3621929883956909
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_9_cnt_h: 0.1386352777481079
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_10_cnt_h: 0.12883424758911133
+ratio = 0.3, [DEBUG] diff_weight at t=301, key=output_block_11_cnt_h: 0.011453092098236084
+DDIM Sampler:  34%|███▍      | 17/50 [00:07<00:14,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_6_cnt_h: 0.5724568367004395
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_7_cnt_h: 0.3605698347091675
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_8_cnt_h: 0.3711767792701721
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_9_cnt_h: 0.1464257836341858
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_10_cnt_h: 0.13480716943740845
+ratio = 0.3, [DEBUG] diff_weight at t=321, key=output_block_11_cnt_h: 0.013076305389404297
+DDIM Sampler:  36%|███▌      | 18/50 [00:07<00:13,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_6_cnt_h: 0.580655574798584
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_7_cnt_h: 0.36533623933792114
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_8_cnt_h: 0.37609004974365234
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_9_cnt_h: 0.15211689472198486
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_10_cnt_h: 0.14081072807312012
+ratio = 0.3, [DEBUG] diff_weight at t=341, key=output_block_11_cnt_h: 0.014720678329467773
+DDIM Sampler:  38%|███▊      | 19/50 [00:08<00:13,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_6_cnt_h: 0.5854765176773071
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_7_cnt_h: 0.3687935471534729
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_8_cnt_h: 0.37897229194641113
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_9_cnt_h: 0.15754354000091553
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_10_cnt_h: 0.14672112464904785
+ratio = 0.3, [DEBUG] diff_weight at t=361, key=output_block_11_cnt_h: 0.01650083065032959
+DDIM Sampler:  40%|████      | 20/50 [00:08<00:12,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_6_cnt_h: 0.5903142690658569
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_7_cnt_h: 0.3739362359046936
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_8_cnt_h: 0.3820585012435913
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_9_cnt_h: 0.16264653205871582
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_10_cnt_h: 0.1535027027130127
+ratio = 0.3, [DEBUG] diff_weight at t=381, key=output_block_11_cnt_h: 0.018605053424835205
+DDIM Sampler:  42%|████▏     | 21/50 [00:09<00:12,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_6_cnt_h: 0.5952246785163879
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_7_cnt_h: 0.37859153747558594
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_8_cnt_h: 0.3856632113456726
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_9_cnt_h: 0.16725564002990723
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_10_cnt_h: 0.15862023830413818
+ratio = 0.3, [DEBUG] diff_weight at t=401, key=output_block_11_cnt_h: 0.020781278610229492
+DDIM Sampler:  44%|████▍     | 22/50 [00:09<00:12,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_6_cnt_h: 0.6007928848266602
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_7_cnt_h: 0.38141894340515137
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_8_cnt_h: 0.3891932964324951
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_9_cnt_h: 0.17096495628356934
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_10_cnt_h: 0.16425704956054688
+ratio = 0.3, [DEBUG] diff_weight at t=421, key=output_block_11_cnt_h: 0.023170530796051025
+DDIM Sampler:  46%|████▌     | 23/50 [00:09<00:11,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_6_cnt_h: 0.6030035614967346
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_7_cnt_h: 0.3830859661102295
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_8_cnt_h: 0.39254093170166016
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_9_cnt_h: 0.173739492893219
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_10_cnt_h: 0.1712762713432312
+ratio = 0.3, [DEBUG] diff_weight at t=441, key=output_block_11_cnt_h: 0.025973260402679443
+DDIM Sampler:  48%|████▊     | 24/50 [00:10<00:11,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_6_cnt_h: 0.5985329151153564
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_7_cnt_h: 0.3832430839538574
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_8_cnt_h: 0.3965787887573242
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_9_cnt_h: 0.17692267894744873
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_10_cnt_h: 0.17778277397155762
+ratio = 0.3, [DEBUG] diff_weight at t=461, key=output_block_11_cnt_h: 0.0290677547454834
+DDIM Sampler:  50%|█████     | 25/50 [00:10<00:10,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_6_cnt_h: 0.5879743695259094
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_7_cnt_h: 0.3830863833427429
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_8_cnt_h: 0.40220367908477783
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_9_cnt_h: 0.18109333515167236
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_10_cnt_h: 0.18553614616394043
+ratio = 0.3, [DEBUG] diff_weight at t=481, key=output_block_11_cnt_h: 0.032849252223968506
+DDIM Sampler:  52%|█████▏    | 26/50 [00:11<00:10,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_6_cnt_h: 0.5749743580818176
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_7_cnt_h: 0.38176941871643066
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_8_cnt_h: 0.4089120626449585
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_9_cnt_h: 0.185869038105011
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_10_cnt_h: 0.1931920051574707
+ratio = 0.3, [DEBUG] diff_weight at t=501, key=output_block_11_cnt_h: 0.03708946704864502
+DDIM Sampler:  54%|█████▍    | 27/50 [00:11<00:09,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_6_cnt_h: 0.5711870193481445
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_7_cnt_h: 0.38208699226379395
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_8_cnt_h: 0.4157869815826416
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_9_cnt_h: 0.18992960453033447
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_10_cnt_h: 0.19997179508209229
+ratio = 0.3, [DEBUG] diff_weight at t=521, key=output_block_11_cnt_h: 0.04172247648239136
+DDIM Sampler:  56%|█████▌    | 28/50 [00:12<00:09,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_6_cnt_h: 0.5684881210327148
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_7_cnt_h: 0.3831369876861572
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_8_cnt_h: 0.4211665391921997
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_9_cnt_h: 0.19330036640167236
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_10_cnt_h: 0.20552611351013184
+ratio = 0.3, [DEBUG] diff_weight at t=541, key=output_block_11_cnt_h: 0.04670429229736328
+DDIM Sampler:  58%|█████▊    | 29/50 [00:12<00:09,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_6_cnt_h: 0.5646716356277466
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_7_cnt_h: 0.3842179775238037
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_8_cnt_h: 0.4245707392692566
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_9_cnt_h: 0.19598829746246338
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_10_cnt_h: 0.2107759714126587
+ratio = 0.3, [DEBUG] diff_weight at t=561, key=output_block_11_cnt_h: 0.05217576026916504
+DDIM Sampler:  60%|██████    | 30/50 [00:12<00:08,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_6_cnt_h: 0.559281051158905
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_7_cnt_h: 0.38429391384124756
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_8_cnt_h: 0.4265390634536743
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_9_cnt_h: 0.1980934739112854
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_10_cnt_h: 0.21572208404541016
+ratio = 0.3, [DEBUG] diff_weight at t=581, key=output_block_11_cnt_h: 0.05841273069381714
+DDIM Sampler:  62%|██████▏   | 31/50 [00:13<00:08,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_6_cnt_h: 0.5534447431564331
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_7_cnt_h: 0.3827201724052429
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_8_cnt_h: 0.42725473642349243
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_9_cnt_h: 0.20028138160705566
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_10_cnt_h: 0.22017574310302734
+ratio = 0.3, [DEBUG] diff_weight at t=601, key=output_block_11_cnt_h: 0.06520092487335205
+DDIM Sampler:  64%|██████▍   | 32/50 [00:13<00:07,  2.33it/s]ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_6_cnt_h: 0.5461394786834717
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_7_cnt_h: 0.38127678632736206
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_8_cnt_h: 0.4278484582901001
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_9_cnt_h: 0.2028590440750122
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_10_cnt_h: 0.22384285926818848
+ratio = 0.3, [DEBUG] diff_weight at t=621, key=output_block_11_cnt_h: 0.07249724864959717
+DDIM Sampler:  66%|██████▌   | 33/50 [00:14<00:07,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_6_cnt_h: 0.535536527633667
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_7_cnt_h: 0.382080078125
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_8_cnt_h: 0.4272834062576294
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_9_cnt_h: 0.20577341318130493
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_10_cnt_h: 0.22674155235290527
+ratio = 0.3, [DEBUG] diff_weight at t=641, key=output_block_11_cnt_h: 0.0804973840713501
+DDIM Sampler:  68%|██████▊   | 34/50 [00:14<00:06,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_6_cnt_h: 0.5229127407073975
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_7_cnt_h: 0.383417546749115
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_8_cnt_h: 0.42527419328689575
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_9_cnt_h: 0.2084696888923645
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_10_cnt_h: 0.22868144512176514
+ratio = 0.3, [DEBUG] diff_weight at t=661, key=output_block_11_cnt_h: 0.08891111612319946
+DDIM Sampler:  70%|███████   | 35/50 [00:15<00:06,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_6_cnt_h: 0.5104662179946899
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_7_cnt_h: 0.38478565216064453
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_8_cnt_h: 0.42259669303894043
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_9_cnt_h: 0.2110775113105774
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_10_cnt_h: 0.2300560474395752
+ratio = 0.3, [DEBUG] diff_weight at t=681, key=output_block_11_cnt_h: 0.09781396389007568
+DDIM Sampler:  72%|███████▏  | 36/50 [00:15<00:05,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_6_cnt_h: 0.5012149810791016
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_7_cnt_h: 0.38525891304016113
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_8_cnt_h: 0.41945719718933105
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_9_cnt_h: 0.21390306949615479
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_10_cnt_h: 0.23130065202713013
+ratio = 0.3, [DEBUG] diff_weight at t=701, key=output_block_11_cnt_h: 0.10741007328033447
+DDIM Sampler:  74%|███████▍  | 37/50 [00:15<00:05,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_6_cnt_h: 0.4957383871078491
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_7_cnt_h: 0.3833771347999573
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_8_cnt_h: 0.4169442653656006
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_9_cnt_h: 0.21705281734466553
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_10_cnt_h: 0.23275494575500488
+ratio = 0.3, [DEBUG] diff_weight at t=721, key=output_block_11_cnt_h: 0.11808139085769653
+DDIM Sampler:  76%|███████▌  | 38/50 [00:16<00:05,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_6_cnt_h: 0.49172234535217285
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_7_cnt_h: 0.3822862505912781
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_8_cnt_h: 0.4140268564224243
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_9_cnt_h: 0.22065341472625732
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_10_cnt_h: 0.23426330089569092
+ratio = 0.3, [DEBUG] diff_weight at t=741, key=output_block_11_cnt_h: 0.12947404384613037
+DDIM Sampler:  78%|███████▊  | 39/50 [00:16<00:04,  2.34it/s]ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_6_cnt_h: 0.48715531826019287
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_7_cnt_h: 0.3816911578178406
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_8_cnt_h: 0.41115427017211914
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_9_cnt_h: 0.22423911094665527
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_10_cnt_h: 0.2355063557624817
+ratio = 0.3, [DEBUG] diff_weight at t=761, key=output_block_11_cnt_h: 0.14105522632598877
+DDIM Sampler:  80%|████████  | 40/50 [00:17<00:04,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_6_cnt_h: 0.4811323881149292
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_7_cnt_h: 0.38074690103530884
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_8_cnt_h: 0.4084441661834717
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_9_cnt_h: 0.22791218757629395
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_10_cnt_h: 0.23647046089172363
+ratio = 0.3, [DEBUG] diff_weight at t=781, key=output_block_11_cnt_h: 0.15281140804290771
+DDIM Sampler:  82%|████████▏ | 41/50 [00:17<00:03,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_6_cnt_h: 0.47418534755706787
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_7_cnt_h: 0.37979578971862793
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_8_cnt_h: 0.4055541753768921
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_9_cnt_h: 0.23161804676055908
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_10_cnt_h: 0.2374567985534668
+ratio = 0.3, [DEBUG] diff_weight at t=801, key=output_block_11_cnt_h: 0.16497641801834106
+DDIM Sampler:  84%|████████▍ | 42/50 [00:18<00:03,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_6_cnt_h: 0.4662688970565796
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_7_cnt_h: 0.378878116607666
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_8_cnt_h: 0.4027201533317566
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_9_cnt_h: 0.23561525344848633
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_10_cnt_h: 0.23828411102294922
+ratio = 0.3, [DEBUG] diff_weight at t=821, key=output_block_11_cnt_h: 0.177132248878479
+DDIM Sampler:  86%|████████▌ | 43/50 [00:18<00:02,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_6_cnt_h: 0.45701730251312256
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_7_cnt_h: 0.37808120250701904
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_8_cnt_h: 0.3993898630142212
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_9_cnt_h: 0.2399531602859497
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_10_cnt_h: 0.23920178413391113
+ratio = 0.3, [DEBUG] diff_weight at t=841, key=output_block_11_cnt_h: 0.1895209550857544
+DDIM Sampler:  88%|████████▊ | 44/50 [00:18<00:02,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_6_cnt_h: 0.44697272777557373
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_7_cnt_h: 0.37745440006256104
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_8_cnt_h: 0.39603090286254883
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_9_cnt_h: 0.24492132663726807
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_10_cnt_h: 0.24030393362045288
+ratio = 0.3, [DEBUG] diff_weight at t=861, key=output_block_11_cnt_h: 0.20184326171875
+DDIM Sampler:  90%|█████████ | 45/50 [00:19<00:02,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_6_cnt_h: 0.43656277656555176
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_7_cnt_h: 0.3766130208969116
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_8_cnt_h: 0.39216119050979614
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_9_cnt_h: 0.2503369450569153
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_10_cnt_h: 0.2416096329689026
+ratio = 0.3, [DEBUG] diff_weight at t=881, key=output_block_11_cnt_h: 0.21407759189605713
+DDIM Sampler:  92%|█████████▏| 46/50 [00:19<00:01,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_6_cnt_h: 0.42621296644210815
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_7_cnt_h: 0.37551772594451904
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_8_cnt_h: 0.38760125637054443
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_9_cnt_h: 0.2569061517715454
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_10_cnt_h: 0.2432369589805603
+ratio = 0.3, [DEBUG] diff_weight at t=901, key=output_block_11_cnt_h: 0.22593605518341064
+DDIM Sampler:  94%|█████████▍| 47/50 [00:20<00:01,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_6_cnt_h: 0.41799747943878174
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_7_cnt_h: 0.3738669157028198
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_8_cnt_h: 0.38157737255096436
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_9_cnt_h: 0.26411038637161255
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_10_cnt_h: 0.24541455507278442
+ratio = 0.3, [DEBUG] diff_weight at t=921, key=output_block_11_cnt_h: 0.23810899257659912
+DDIM Sampler:  96%|█████████▌| 48/50 [00:20<00:00,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_6_cnt_h: 0.41284865140914917
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_7_cnt_h: 0.3712894320487976
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_8_cnt_h: 0.3729878067970276
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_9_cnt_h: 0.273867130279541
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_10_cnt_h: 0.2486194372177124
+ratio = 0.3, [DEBUG] diff_weight at t=941, key=output_block_11_cnt_h: 0.25208163261413574
+DDIM Sampler:  98%|█████████▊| 49/50 [00:21<00:00,  2.35it/s]ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_6_cnt_h: 0.41467463970184326
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_7_cnt_h: 0.37135350704193115
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_8_cnt_h: 0.3650560975074768
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_9_cnt_h: 0.2946622371673584
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_10_cnt_h: 0.2648681402206421
+ratio = 0.3, [DEBUG] diff_weight at t=961, key=output_block_11_cnt_h: 0.3171404004096985
+DDIM Sampler: 100%|██████████| 50/50 [00:21<00:00,  2.35it/s]DDIM Sampler: 100%|██████████| 50/50 [00:21<00:00,  2.33it/s]
+Total time: 2379.90 seconds

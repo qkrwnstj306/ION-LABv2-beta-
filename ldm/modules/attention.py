@@ -185,37 +185,13 @@ class CrossAttention(nn.Module):
     def _load_and_preprocess_mask(self, mask_path, target_h, target_w, ch, device):
         """
         마스크 npy를 현재 attention 계층 해상도(target_h, target_w)에 맞게 변환합니다.
-        직사각형 입력 지원을 위해 다음 순서로 전처리합니다.
-        1) 정중앙 정사각 crop
-        2) (가능하면) base_latent 기준 정사각 resize 후 base_latent 직사각 crop
-        3) 현재 계층 해상도(target_h, target_w)로 resize
+        crop 없이 resize만 적용하여 전체 마스크 영역을 유지합니다.
         """
         mask = torch.tensor(np.load(mask_path), dtype=torch.float32, device=device)
         mask[mask < 0.5] = -1.0
         mask[mask > 0.5] = 1.0
         mask = mask * ch
         mask = mask.unsqueeze(0).unsqueeze(0)  # (1,1,H,W)
-
-        # attention에서도 동일하게 "정사각 중심 crop" 규칙을 맞춥니다.
-        h0, w0 = mask.shape[-2], mask.shape[-1]
-        side = min(h0, w0)
-        top = (h0 - side) // 2
-        left = (w0 - side) // 2
-        mask = mask[:, :, top:top + side, left:left + side]
-
-        base_hw = getattr(self, "base_latent_hw", None)
-        if base_hw is not None:
-            base_h, base_w = int(base_hw[0]), int(base_hw[1])
-            base_side = max(base_h, base_w)
-
-            # 먼저 base latent의 긴 변 길이에 맞춰 정사각형으로 맞춘 뒤,
-            # 실행 해상도에 해당하는 직사각 latent 영역으로 중앙 crop.
-            mask = F.interpolate(mask, size=(base_side, base_side), mode='bilinear', align_corners=False)
-            mask = mask[:, :, :base_side, :base_side]
-
-            crop_top = (base_side - base_h) // 2
-            crop_left = (base_side - base_w) // 2
-            mask = mask[:, :, crop_top:crop_top + base_h, crop_left:crop_left + base_w]
 
         # 마지막으로 현재 attention 계층 spatial 해상도로 맞춤.
         mask = F.interpolate(mask, size=(target_h, target_w), mode='bilinear', align_corners=False)
@@ -235,38 +211,22 @@ class CrossAttention(nn.Module):
         sim *= self.scale
 
         # 기존 코드와 동일한 Tau(T) 스케일링 규칙 유지
-        mean = sim.mean(dim=-1, keepdim=True)
-        sim = (sim - mean) * attn_matrix_scale + mean
+        
+        # 0304 예령 주석 처리
+        # mean = sim.mean(dim=-1, keepdim=True)
+        # sim = (sim - mean) * attn_matrix_scale + mean
         return sim
 
     def _load_and_preprocess_label_map(self, mask_path, target_h, target_w, device):
         """
         _mask.npy를 HxW label map(0..N-1)으로 읽고 현재 attention 계층 해상도로 변환합니다.
-        기하 변환 규칙은 기존 mask 경로와 동일하게 맞춥니다.
+        crop 없이 nearest resize만 적용하여 전체 라벨 영역을 유지합니다.
         """
         label = torch.tensor(np.load(mask_path), dtype=torch.float32, device=device)
         if label.ndim != 2:
             raise ValueError(f"label map은 2D여야 합니다: {mask_path}, shape={tuple(label.shape)}")
 
         label = label.unsqueeze(0).unsqueeze(0)  # (1,1,H,W)
-
-        # dataset.py 전처리와 맞추기 위해 중앙 정사각 crop
-        h0, w0 = label.shape[-2], label.shape[-1]
-        side = min(h0, w0)
-        top = (h0 - side) // 2
-        left = (w0 - side) // 2
-        label = label[:, :, top:top + side, left:left + side]
-
-        base_hw = getattr(self, "base_latent_hw", None)
-        if base_hw is not None:
-            base_h, base_w = int(base_hw[0]), int(base_hw[1])
-            base_side = max(base_h, base_w)
-
-            # label map은 라벨 보존을 위해 nearest interpolation 사용
-            label = F.interpolate(label, size=(base_side, base_side), mode='nearest')
-            crop_top = (base_side - base_h) // 2
-            crop_left = (base_side - base_w) // 2
-            label = label[:, :, crop_top:crop_top + base_h, crop_left:crop_left + base_w]
 
         label = F.interpolate(label, size=(target_h, target_w), mode='nearest')
         return label.squeeze(0).squeeze(0)
@@ -285,21 +245,6 @@ class CrossAttention(nn.Module):
             mask = mask / 255.0
         mask = mask.clamp(0.0, 1.0)
         mask = mask.unsqueeze(0).unsqueeze(0)  # (1,1,H,W)
-
-        h0, w0 = mask.shape[-2], mask.shape[-1]
-        side = min(h0, w0)
-        top = (h0 - side) // 2
-        left = (w0 - side) // 2
-        mask = mask[:, :, top:top + side, left:left + side]
-
-        base_hw = getattr(self, "base_latent_hw", None)
-        if base_hw is not None:
-            base_h, base_w = int(base_hw[0]), int(base_hw[1])
-            base_side = max(base_h, base_w)
-            mask = F.interpolate(mask, size=(base_side, base_side), mode='bilinear', align_corners=False)
-            crop_top = (base_side - base_h) // 2
-            crop_left = (base_side - base_w) // 2
-            mask = mask[:, :, crop_top:crop_top + base_h, crop_left:crop_left + base_w]
 
         mask = F.interpolate(mask, size=(target_h, target_w), mode='bilinear', align_corners=False)
         return mask.squeeze(0).permute(1, 2, 0).contiguous().clamp_(0.0, 1.0)  # (h,w,1)
@@ -333,7 +278,7 @@ class CrossAttention(nn.Module):
         self.mask_cache[cache_key] = weight_maps
         return weight_maps
 
-    def _load_style_weight_maps_from_mask_files(self, mask_prefix, target_h, target_w, num_styles, device):
+    def _load_style_weight_maps_from_mask_files(self, mask_prefix, target_h, target_w, num_styles, device, allow_legacy_label_fallback=True):
         """
         `_mask0.npy`, `_mask1.npy`, ... `_mask{N-1}.npy` 파일을 읽어 style weight map stack을 생성합니다.
         반환 shape: (num_styles, h, w, 1)
@@ -341,6 +286,7 @@ class CrossAttention(nn.Module):
         해석 규칙:
         - 각 파일은 해당 style의 raw 마스크(0~1)입니다.
         - 겹침/비어있는 영역 처리는 apply_pi_mass_nway()에서 coverage + 정규화로 처리합니다.
+        - `allow_legacy_label_fallback=False`이면 `_mask.npy` fallback을 막고, 멀티 마스크 누락 시 즉시 에러를 냅니다.
         """
         cache_key = (
             f"multi_mask_weights::{mask_prefix}::{target_h}::{target_w}::{num_styles}::"
@@ -353,9 +299,9 @@ class CrossAttention(nn.Module):
         missing_paths = [p for p in mask_paths if not os.path.isfile(p)]
         if missing_paths:
             # 호환성 경로: 기존 label map(_mask.npy)가 남아 있으면 기존 로더를 사용합니다.
-            # 신규 운영은 멀티 마스크 파일 방식이 기본입니다.
+            # 단, N-style 멀티 마스크 규약을 명시적으로 사용하는 경우에는 silent fallback을 막기 위해 비활성화할 수 있습니다.
             legacy_label_path = f"{mask_prefix}.npy"
-            if os.path.isfile(legacy_label_path):
+            if allow_legacy_label_fallback and os.path.isfile(legacy_label_path):
                 weight_maps = self._load_style_weight_maps_from_label(
                     legacy_label_path,
                     target_h=target_h,
@@ -412,9 +358,11 @@ class CrossAttention(nn.Module):
         #10/31 tau 수식 변경후
         #12/03 figure 구성 건으로 배수 2 -> 4로 수정
         #12/10 4로 실행
-        mean = sim.mean(dim=-1, keepdim=True)
+
+        ## 임의로 tau 적용
+        # mean = sim.mean(dim=-1, keepdim=True) 
         
-        sim = (sim - mean) * attn_matrix_scale + mean
+        # sim = (sim - mean) * attn_matrix_scale + mean
         #####
              
         head_num = sim.shape[0]
@@ -431,21 +379,21 @@ class CrossAttention(nn.Module):
         ## cc_sim은 content-content query-key 내적에 scale까지 한 값.
         cc_sim_reshaped = cc_sim.reshape(head_num, h, w, pixel_size)
         
-        delta_q = rearrange(delta_q, "(b h) n d -> h (b n) d", h=num_heads)
-        delta_k = rearrange(delta_k, "(b h) n d -> h (b n) d", h=num_heads)
-        max_sim = torch.einsum("h i d, h j d -> h i j", delta_q, delta_k)
-        max_sim_reshaped = max_sim.reshape(head_num, h, w, pixel_size)
+        # delta_q = rearrange(delta_q, "(b h) n d -> h (b n) d", h=num_heads)
+        # delta_k = rearrange(delta_k, "(b h) n d -> h (b n) d", h=num_heads)
+        # max_sim = torch.einsum("h i d, h j d -> h i j", delta_q, delta_k)
+        # max_sim_reshaped = max_sim.reshape(head_num, h, w, pixel_size)
 
-        min_cc_sim_reshaped, _ = torch.min(
-            cc_sim_reshaped, dim=3, keepdim=True)
-        max_sim_reshaped, _ = torch.max(max_sim_reshaped, dim=3, keepdim=True)
-        start = 0.5
-        end = -0.5
+        # min_cc_sim_reshaped, _ = torch.min(
+        #     cc_sim_reshaped, dim=3, keepdim=True)
+        # max_sim_reshaped, _ = torch.max(max_sim_reshaped, dim=3, keepdim=True)
+        # start = 0.5
+        # end = -0.5
         # 정사각형 전제(w==h)였던 기존 코드의 안전한 일반화.
         # 직사각형에서도 모든 row에 동일하게 마스크 보정이 적용되도록 h를 사용.
         # 기존 구현: length = w 정사각형이었으므로 h나 w나 상관없었음. 
         # 이제는 w!=h일 수 있으므로 h를 사용해서 모든 row에 동일하게 마스크 보정이 적용되도록 함.
-        length = h
+        # length = h
         
         
         # mask = torch.tensor(np.load(mask_path), dtype=torch.float32).cuda()
@@ -478,12 +426,12 @@ class CrossAttention(nn.Module):
         
         # 캐시된 마스크 사용
         mask = self.mask_cache[mask_key]
-        gradual_vanished_array = mask.reshape(1, h, w, 1).to(sim.device)
-        delta = min_cc_sim_reshaped - max_sim_reshaped
-        gradual_vanished_mask = (delta)[:, :, :, :] * gradual_vanished_array
+        # gradual_vanished_array = mask.reshape(1, h, w, 1).to(sim.device)
+        # delta = min_cc_sim_reshaped - max_sim_reshaped
+        # gradual_vanished_mask = (delta)[:, :, :, :] * gradual_vanished_array
         #print(f"gradual_vanished_mask shape: {gradual_vanished_mask.shape}")
         # print(f"sim_reshaped.shape:{sim_reshaped.shape}")
-        sim_reshaped[:, :length, :, :] += gradual_vanished_mask
+        # sim_reshaped[:, :length, :, :] += gradual_vanished_mask
         
         sim = sim_reshaped.reshape(head_num, pixel_size, pixel_size)
         
@@ -667,12 +615,26 @@ class CrossAttention(nn.Module):
             # N-style 신규 규약: content_001_mask0.npy, content_001_mask1.npy, ...
             mask_prefix = base_name + "_mask"
 
-            is_mask_exists = os.path.exists(mask_path)  # mask_path가 존재하는지 확인
+            is_mask_exists = os.path.exists(mask_path)  # legacy 단일 마스크(_mask.npy) 존재 여부
+            # N-style에서는 `_mask0.npy`, `_mask1.npy`, ... 존재 여부를 별도로 확인해야 합니다.
+            num_styles_cfg_for_mask_gate = None
+            has_explicit_num_styles_cfg_for_mask_gate = False
+            if injection_config is not None and ("num_styles" in injection_config):
+                has_explicit_num_styles_cfg_for_mask_gate = True
+                num_styles_cfg_for_mask_gate = int(injection_config.get("num_styles", 0))
+
+            is_nstyle_multimask_exists = False
+            if has_explicit_num_styles_cfg_for_mask_gate and num_styles_cfg_for_mask_gate is not None and num_styles_cfg_for_mask_gate > 0:
+                expected_multi_mask_paths = [
+                    f"{mask_prefix}{style_idx}.npy" for style_idx in range(num_styles_cfg_for_mask_gate)
+                ]
+                is_nstyle_multimask_exists = all(os.path.exists(p) for p in expected_multi_mask_paths)
             
             use_mask = (
                 self.cnt_name is not None
                 and not is_cross
-                and is_mask_exists
+                # 2-style legacy는 `_mask.npy`, N-style은 `_mask{i}.npy` 묶음으로 마스크 사용 여부를 판정합니다.
+                and (is_mask_exists or is_nstyle_multimask_exists)
             )
             
 
@@ -746,6 +708,9 @@ class CrossAttention(nn.Module):
                             target_w=layer_w,
                             num_styles=num_styles,
                             device=q.device,
+                            # N-style 경로에서는 멀티 마스크 파일 규약이 의도이므로,
+                            # `_mask.npy`로의 silent fallback을 막아 잘못된 전체 스타일 적용을 방지합니다.
+                            allow_legacy_label_fallback=False,
                         )
 
                         style_sims = self.apply_pi_mass_nway(
@@ -756,6 +721,45 @@ class CrossAttention(nn.Module):
                         )
                       
                         cat_sim = torch.cat(style_sims + [cc_sim], 2)
+                        ### poly fit을 통한 tau 정하기
+                        H, Nq, Nk_cat = cat_sim.shape
+                        def log_pmax(logits, dim=-1):
+                            # logits: (..., N)
+                            max_logit, _ = logits.max(dim=dim, keepdim=True)
+                            lse = torch.logsumexp(logits, dim=dim, keepdim=True)
+                            return (max_logit - lse).squeeze(dim)
+                        logp_cc  = log_pmax(cc_sim)    # (H, Nq)
+                        logp_cat = log_pmax(cat_sim)   # (H, Nq)
+    
+                        # (H, Nq)
+                        delta = logp_cc - logp_cat   # head-wise per query
+
+                        # head별 하나의 delta로 만들기 (query 평균)
+                        delta_head = delta.mean(dim=1)   # (H,)
+
+                        # ----------------------------------------
+                        # polynomial tau (2nd order)
+                        # tau = a * Δ^2 + b * Δ + c
+                        # ----------------------------------------
+
+                        a1 = 0.08395199
+                        b2 = 0.43704639
+                        c3 = 1.00998177
+
+                        tau = a1 * delta_head**2 + b2 * delta_head + c3   # (H,)
+
+                        # 안정성 클램프 (optional but strongly recommended)
+                        tau = torch.clamp(tau, min=1.0, max=5.0) # tau가 1보다 작아지는 것을 방지
+                        # ----------------------------------------
+                        # head-wise temperature scaling
+                        # ----------------------------------------
+
+                        # (H, 1, 1)로 reshape해서 broadcasting
+                        tau = tau.view(H, 1, 1)
+
+                        cat_sim = tau * (cat_sim - cat_sim.mean(dim=-1, keepdim=True)) + cat_sim.mean(dim=-1, keepdim=True) # group-wise mean 유지
+                        
+                        ### poly fit을 통한 tau 정하기      
                         cat_v = torch.cat(style_v_branches[:num_styles] + [v_cnt], 1)
 
                         cat_sim = cat_sim.softmax(-1)
@@ -804,13 +808,51 @@ class CrossAttention(nn.Module):
                             attn_matrix_scale=attn_matrix_scale,
                             ch = 1.0,
                         )# Qcs Ks2 + a2
-
+                    
                         ### 26/01/01: pi_star 버전
                         pi_star = 0.9
                         # print(f"2-style은 기존것 그대로 구현중.")
                         sim_1, sim_2 = self.apply_pi_mass_3way(sim_1, sim_2, cc_sim, mask_char, pi_star)
                         
                         cat_sim = torch.cat((sim_1, sim_2, cc_sim), 2)
+
+                        ### poly fit을 통한 tau 정하기
+                        H, Nq, Nk_cat = cat_sim.shape
+                        def log_pmax(logits, dim=-1):
+                            # logits: (..., N)
+                            max_logit, _ = logits.max(dim=dim, keepdim=True)
+                            lse = torch.logsumexp(logits, dim=dim, keepdim=True)
+                            return (max_logit - lse).squeeze(dim)
+                        logp_cc  = log_pmax(cc_sim)    # (H, Nq)
+                        logp_cat = log_pmax(cat_sim)   # (H, Nq)
+    
+                        # (H, Nq)
+                        delta = logp_cc - logp_cat   # head-wise per query
+
+                        # head별 하나의 delta로 만들기 (query 평균)
+                        delta_head = delta.mean(dim=1)   # (H,)
+
+                        # ----------------------------------------
+                        # polynomial tau (2nd order)
+                        # tau = a * Δ^2 + b * Δ + c
+                        # ----------------------------------------
+
+                        a1 = 0.08395199
+                        b2 = 0.43704639
+                        c3 = 1.00998177
+
+                        tau = a1 * delta_head**2 + b2 * delta_head + c3   # (H,)
+
+                        # 안정성 클램프 (optional but strongly recommended)
+                        tau = torch.clamp(tau, min=1.0, max=5.0) # tau가 1보다 작아지는 것을 방지
+                        # ----------------------------------------
+                        # head-wise temperature scaling
+                        # ----------------------------------------
+
+                        # (H, 1, 1)로 reshape해서 broadcasting
+                        tau = tau.view(H, 1, 1)
+
+                        cat_sim = tau * (cat_sim - cat_sim.mean(dim=-1, keepdim=True)) + cat_sim.mean(dim=-1, keepdim=True) # group-wise mean 유지
                         # batch 차원 맞추기
                         cat_v = torch.cat((v, v_sty_2, v_cnt), 1)# stlye_1 value, stlye_2 value, content value
 

@@ -9,24 +9,31 @@ from einops import rearrange
 from pytorch_lightning import seed_everything
 from contextlib import nullcontext
 import copy
-import torchvision.transforms as transforms
 import pickle
 import time
 
 from ldm.util import instantiate_from_config
 from ldm.models.diffusion.ddim import DDIMSampler
-from dataset import TripleImageDataset, SingleImageDataset
+import torch.nn.functional as F
 
 # # residual injection
 #from high_frequency_final import high_pass_filter
 
 feat_maps = []
 
+# 이미지 파일 탐색 시 사용하는 확장자 목록입니다.
+VALID_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".webp"}
+
 # run_ori.py와 동일한 해상도 정책을 사용해야 precomputed feature shape가 정확히 맞음.
 SUPPORTED_INFERENCE_HW = {
     (512, 512),
+    (512, 768),
     (512, 1024),
+    (768, 512),
+    (768, 768),
+    (768, 1024),
     (1024, 512),
+    (1024, 768),
     (1024, 1024),
 }
 
@@ -76,41 +83,65 @@ def get_resolution_scoped_precomputed_dir(base_dir, h, w):
     return os.path.join(base_dir, f"{h}x{w}")
 
 
-def center_crop_tensor_hw(x, target_h, target_w):
+def resize_tensor_hw(x, target_h, target_w, mode="bilinear"):
     """
-    4D tensor(B, C, H, W)를 target_h x target_w로 중앙 crop합니다.
-    dataset.py는 그대로 두고, 여기서 실행 해상도에 맞춰 최종 정렬합니다.
+    4D tensor(B, C, H, W)를 target_h x target_w로 resize합니다.
+    crop 대신 resize를 사용하여 전체 이미지를 유지합니다.
     """
     if x.ndim != 4:
-        raise ValueError(f"center_crop_tensor_hw는 4D tensor만 지원합니다. 현재 shape={tuple(x.shape)}")
-    _, _, h, w = x.shape
-    if target_h > h or target_w > w:
-        raise ValueError(
-            f"target crop 크기가 입력보다 큽니다. input=({h}, {w}), target=({target_h}, {target_w})"
-        )
-    top = (h - target_h) // 2
-    left = (w - target_w) // 2
-    return x[:, :, top:top + target_h, left:left + target_w]
+        raise ValueError(f"resize_tensor_hw는 4D tensor만 지원합니다. 현재 shape={tuple(x.shape)}")
+
+    if mode in {"bilinear", "bicubic", "trilinear", "linear"}:
+        return F.interpolate(x, size=(target_h, target_w), mode=mode, align_corners=False)
+    return F.interpolate(x, size=(target_h, target_w), mode=mode)
 
 
 def load_img(path, target_h=512, target_w=512):
     image = Image.open(path).convert("RGB")
     x, y = image.size
     print(f"Loaded input image of size ({x}, {y}) from {path}")
-    # 먼저 정사각형(max(H,W))으로 맞춘 뒤 중앙 crop으로 최종 직사각형을 만듦.
-    square_side = max(target_h, target_w)
-    image = transforms.CenterCrop(min(x, y))(image)
-    image = image.resize((square_side, square_side), resample=Image.Resampling.LANCZOS)
+    # crop 없이 최종 실행 해상도(H, W)로 바로 resize합니다.
+    # (이미지 전체 구도를 유지하고 크기만 변경하려는 정책)
+    image = image.resize((target_w, target_h), resample=Image.Resampling.LANCZOS)
     image = np.array(image).astype(np.float32) / 255.0
     image = image[None].transpose(0, 3, 1, 2)
     image = torch.from_numpy(image)
     image = 2. * image - 1.
-    image = center_crop_tensor_hw(image, target_h, target_w)
+    image = resize_tensor_hw(image, target_h, target_w, mode="bilinear")
     return image
+
+
+def list_image_paths(folder, recursive=False):
+    """
+    지정한 폴더에서 이미지 파일 경로를 수집합니다.
+    - recursive=True: 하위 폴더까지 모두 탐색 (style 폴더용)
+    - recursive=False: 현재 폴더만 탐색 (기본)
+    """
+    if not folder or not os.path.isdir(folder):
+        return []
+
+    image_paths = []
+    if recursive:
+        for root, _, files in os.walk(folder):
+            for name in files:
+                ext = os.path.splitext(name)[1].lower()
+                if ext in VALID_IMAGE_EXTENSIONS:
+                    image_paths.append(os.path.join(root, name))
+    else:
+        for name in os.listdir(folder):
+            path = os.path.join(folder, name)
+            if not os.path.isfile(path):
+                continue
+            ext = os.path.splitext(name)[1].lower()
+            if ext in VALID_IMAGE_EXTENSIONS:
+                image_paths.append(path)
+
+    image_paths.sort()
+    return image_paths
 
 def load_model_from_config(config, ckpt, verbose=False):
     print(f"Loading model from {ckpt}")
-    pl_sd = torch.load(ckpt, map_location="cpu")
+    pl_sd = torch.load(ckpt, map_location="cpu", weights_only=False)
     if "global_step" in pl_sd:
         print(f"Global Step: {pl_sd['global_step']}")
     sd = pl_sd["state_dict"]
@@ -142,9 +173,10 @@ def main():
     parser.add_argument('--f', type=int, default=8)
     parser.add_argument("--attn_layer", type=str, default='6,7,8,9,10,11', help='injection attention feature layers')
     parser.add_argument('--model_config', type=str, default='models/ldm/stable-diffusion-v1/v1-inference.yaml')
-    parser.add_argument('--precomputed', type=str, default='./precomputed_feats_k')
     #parser.add_argument('--precomputed', type=str, default='./precomputed_feats_k')
-    parser.add_argument('--ckpt', type=str, default='models/ldm/stable-diffusion-v1/model.ckpt')
+    parser.add_argument('--precomputed', type=str, default='/PROJECT/0325120118_A/precomputed_feats_k')
+    #parser.add_argument('--ckpt', type=str, default='models/ldm/stable-diffusion-v1/model.ckpt')
+    parser.add_argument('--ckpt', type=str, default='/PROJECT/0325120118_A/sd_model/model.ckpt')
     parser.add_argument('--precision', type=str, default='autocast', help='choices: ["full", "autocast"]')
     parser.add_argument("--seed", default=22, type=int)
     parser.add_argument('--data_root', type=str, default='./data_vis')
@@ -190,9 +222,12 @@ def main():
         time_idx_dict[i] = t
     
     global feat_maps
-    feat_maps = [{'config': {
-                'T': 1.5
-                }} for _ in range(50)]
+    # 이미지마다 동일한 버퍼 템플릿을 재사용하기 위해 길이를 현재 DDIM step 수에 맞춰 생성합니다.
+    def reset_feat_maps_buffer():
+        global feat_maps
+        feat_maps = [{'config': {'T': 1.5}} for _ in range(len(time_range))]
+
+    reset_feat_maps_buffer()
 
     def ddim_sampler_callback(pred_x0, xt, i):
         save_feature_maps_callback(i)
@@ -269,159 +304,99 @@ def main():
     uc = model.get_learned_conditioning([""])
     shape = [opt.C, opt.H // opt.f, opt.W // opt.f]
 
-    # === DATASET ===
-    # dataset = TripleImageDataset(opt.data_root, "dataset.txt", image_size=512, device=device)
-    # dataset.py는 정사각형만 지원하므로, 더 큰 변 기준 정사각형으로 로드 후 중앙 crop합니다.
-    dataset = SingleImageDataset("./cross_val", image_size=max(opt.H, opt.W), device=device)
+    # ==========================
+    # content/style precompute 대상 경로 결정
+    # ==========================
+    # --cnt/--sty를 지정하면 해당 경로를 우선 사용하고,
+    # 미지정 시에는 data_root 기준 기본 폴더를 사용합니다.
+    cnt_folder = opt.cnt if opt.cnt is not None else os.path.join(opt.data_root, "cnt")
+    sty_folder = opt.sty if opt.sty is not None else os.path.join(opt.data_root, "sty")
 
-    for idx in range(len(dataset)):
-        cnt_img, cnt_path = dataset[idx]
-        # cnt_img = cnt_img.to(device, non_blocking=True)
-        # cnt_img, char_img, back_img, cnt_path, char_path, back_path = dataset[idx]
-        # 최종 실행 해상도(H, W)에 맞춰 중앙 crop하여 latent shape를 고정합니다.
-        cnt_img = center_crop_tensor_hw(cnt_img, opt.H, opt.W)
-        cnt_img = cnt_img.to(device, non_blocking=True)
-        # char_img = char_img.to(device, non_blocking=True)
-        # back_img = back_img.to(device, non_blocking=True)
-        # ===== CONTENT FEATURE =====
-        # cnt_feat_name = os.path.join(
-        #     feat_path_root, os.path.splitext(os.path.basename(cnt_path))[0] + '_cnt.pkl'
-        # )
+    # content는 보통 cnt 폴더 바로 아래에 있으므로 기본은 비재귀,
+    # style은 char/back/extra 등 하위 폴더 구성을 지원하기 위해 재귀 탐색합니다.
+    cnt_image_paths = list_image_paths(cnt_folder, recursive=False)
+    sty_image_paths = list_image_paths(sty_folder, recursive=True)
+
+    if not cnt_image_paths:
+        print(f"[Info] No content images found in: {cnt_folder}")
+    if not sty_image_paths:
+        print(f"[Info] No style images found in: {sty_folder}")
+
+    # basename 기반으로 pkl 이름을 만들기 때문에, 서로 다른 파일이 같은 basename이면 덮어쓰기됩니다.
+    # run_ori.py도 basename 기준으로 찾으므로 여기서 명시적으로 잡아주는 편이 안전합니다.
+    seen_output_to_source = {}
+
+    # ===== STYLE FEATURE ( *_sty.pkl ) =====
+    for sty_path in sty_image_paths:
+        sty_name = os.path.basename(sty_path)
+        sty_feat_name = os.path.join(
+            feat_path_root, os.path.splitext(sty_name)[0] + '_sty.pkl'
+        )
+
+        prev_src = seen_output_to_source.get(sty_feat_name)
+        if prev_src is not None and os.path.abspath(prev_src) != os.path.abspath(sty_path):
+            raise ValueError(
+                f"Style basename 충돌로 동일 pkl 경로가 겹칩니다:\n"
+                f" - {prev_src}\n - {sty_path}\n"
+                f" -> {sty_feat_name}"
+            )
+        seen_output_to_source[sty_feat_name] = sty_path
+
+        if os.path.isfile(sty_feat_name):
+            print(f"Precomputed style feature exists: {sty_feat_name}")
+            continue
+
+        # 이미지마다 feature 버퍼를 초기화해야 이전 이미지의 잔여 키가 섞이지 않습니다.
+        reset_feat_maps_buffer()
+        init_sty = load_img(sty_path, target_h=opt.H, target_w=opt.W).to(device)
+        init_sty_latent = model.get_first_stage_encoding(model.encode_first_stage(init_sty))
+        sty_z_enc, _ = sampler.encode_ddim(
+            init_sty_latent.clone(),
+            num_steps=ddim_inversion_steps,
+            unconditional_conditioning=uc,
+            end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
+            callback_ddim_timesteps=save_feature_timesteps,
+            img_callback=ddim_sampler_callback
+        )
+        with open(sty_feat_name, 'wb') as f:
+            pickle.dump(copy.deepcopy(feat_maps), f)
+        print(f"Saved style feature: {sty_feat_name}")
+
+    # ===== CONTENT FEATURE ( *_cnt.pkl ) =====
+    for cnt_path in cnt_image_paths:
+        cnt_name = os.path.basename(cnt_path)
         cnt_feat_name = os.path.join(
-            feat_path_root, os.path.splitext(os.path.basename(cnt_path))[0] + '.pkl'
-        )        
+            feat_path_root, os.path.splitext(cnt_name)[0] + '_cnt.pkl'
+        )
+
+        prev_src = seen_output_to_source.get(cnt_feat_name)
+        if prev_src is not None and os.path.abspath(prev_src) != os.path.abspath(cnt_path):
+            raise ValueError(
+                f"Content basename 충돌로 동일 pkl 경로가 겹칩니다:\n"
+                f" - {prev_src}\n - {cnt_path}\n"
+                f" -> {cnt_feat_name}"
+            )
+        seen_output_to_source[cnt_feat_name] = cnt_path
+
         if os.path.isfile(cnt_feat_name):
             print(f"Precomputed content feature exists: {cnt_feat_name}")
-        else:
-            init_cnt_latent = model.get_first_stage_encoding(model.encode_first_stage(cnt_img))
-            residuals_all = {}
-            cnt_z_enc, _ = sampler.encode_ddim(
-                init_cnt_latent.clone(),
-                num_steps=ddim_inversion_steps,
-                unconditional_conditioning=uc,
-                end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
-                callback_ddim_timesteps=save_feature_timesteps,
-                img_callback=residual_injection_callback
-            )
-            with open(cnt_feat_name, "wb") as f:
-                pickle.dump(copy.deepcopy(feat_maps), f)
-            print(f"Saved content feature: {cnt_feat_name}")
+            continue
 
-        # # ===== CHAR STYLE FEATURE =====
-        # char_feat_name = os.path.join(
-        #     feat_path_root, os.path.splitext(os.path.basename(char_path))[0] + '_sty.pkl'
-        # )
-        # if os.path.isfile(char_feat_name):
-        #     print(f"Precomputed char style feature exists: {char_feat_name}")
-        # else:
-        #     init_char_latent = model.get_first_stage_encoding(model.encode_first_stage(char_img))
-        #     char_z_enc, _ = sampler.encode_ddim(
-        #         init_char_latent.clone(),
-        #         num_steps=ddim_inversion_steps,
-        #         unconditional_conditioning=uc,
-        #         end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
-        #         callback_ddim_timesteps=save_feature_timesteps,
-        #         img_callback=ddim_sampler_callback
-        #     )
-        #     with open(char_feat_name, "wb") as f:
-        #         pickle.dump(copy.deepcopy(feat_maps), f)
-        #     print(f"Saved char style feature: {char_feat_name}")
-
-        # # ===== BACK STYLE FEATURE =====
-        # back_feat_name = os.path.join(
-        #     feat_path_root, os.path.splitext(os.path.basename(back_path))[0] + '_sty.pkl'
-        # )
-        # if os.path.isfile(back_feat_name):
-        #     print(f"Precomputed back style feature exists: {back_feat_name}")
-        # else:
-        #     init_back_latent = model.get_first_stage_encoding(model.encode_first_stage(back_img))
-        #     back_z_enc, _ = sampler.encode_ddim(
-        #         init_back_latent.clone(),
-        #         num_steps=ddim_inversion_steps,
-        #         unconditional_conditioning=uc,
-        #         end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
-        #         callback_ddim_timesteps=save_feature_timesteps,
-        #         img_callback=ddim_sampler_callback
-        #     )
-        #     with open(back_feat_name, "wb") as f:
-        #         pickle.dump(copy.deepcopy(feat_maps), f)
-        #     print(f"Saved back style feature: {back_feat_name}")
-
-##
-    # sty_img_list = sorted(os.listdir(opt.sty))
-    # cnt_img_list = sorted(os.listdir(opt.cnt))
-
-    # # === STYLE IMAGES ===
-    # if opt.sty is not None and os.path.exists(opt.sty):
-    #     sty_img_list = sorted(os.listdir(opt.sty))
-    #     for sty_name in sty_img_list:
-    #         sty_path = os.path.join(opt.sty, sty_name)
-    #         init_sty = load_img(sty_path).to(device)
-    #         sty_feat_name = os.path.join(feat_path_root, os.path.splitext(sty_name)[0] + '_sty.pkl')
-
-    #         if os.path.isfile(sty_feat_name):
-    #             print(f"Precomputed style feature exists: {sty_feat_name}")
-    #         else:
-    #             init_sty_latent = model.get_first_stage_encoding(model.encode_first_stage(init_sty))
-    #             sty_z_enc, _ = sampler.encode_ddim(
-    #                 init_sty_latent.clone(),
-    #                 num_steps=ddim_inversion_steps,
-    #                 unconditional_conditioning=uc,
-    #                 end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
-    #                 callback_ddim_timesteps=save_feature_timesteps,
-    #                 img_callback=ddim_sampler_callback
-    #             )
-    #             sty_feat = copy.deepcopy(feat_maps)
-    #             with open(sty_feat_name, 'wb') as f:
-    #                 pickle.dump(sty_feat, f)
-    #             print(f"Saved style feature: {sty_feat_name}")
-    # else:
-    #     print("No style images provided or path does not exist. Skipping style inversion.")
-
-    # # === CONTENT IMAGES ===
-    # if opt.cnt is not None and os.path.exists(opt.cnt):
-    #     cnt_img_list = sorted(os.listdir(opt.cnt))
-    #     for cnt_name in cnt_img_list:
-    #         cnt_path = os.path.join(opt.cnt, cnt_name)
-    #         init_cnt = load_img(cnt_path).to(device)
-    #         cnt_feat_name = os.path.join(feat_path_root, os.path.splitext(cnt_name)[0] + '_cnt.pkl')
-
-    #         if os.path.isfile(cnt_feat_name):
-    #             print(f"Precomputed content feature exists: {cnt_feat_name}")
-    #         else:
-    #             init_cnt_latent = model.get_first_stage_encoding(model.encode_first_stage(init_cnt))
-    #             #save_path = f"/home/dldpfud/hdd/diffusion_model/styleID/precomputed_feats_share/0801/resnet_611_hf/{cnt_name}_residuals.pkl"
-    #             # unet_model.save_residuals = True
-    #             # unet_model.residual_save_path = save_path
-                
-    #             residuals_all = {}  # { timestep: { "output_block_{i}_residual": Tensor, ... }, ... }
-    #             cnt_z_enc, _ = sampler.encode_ddim(
-    #                 init_cnt_latent.clone(),
-    #                 num_steps=ddim_inversion_steps,
-    #                 unconditional_conditioning=uc,
-    #                 end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
-    #                 callback_ddim_timesteps=save_feature_timesteps,
-    #                 img_callback=residual_injection_callback
-    #             )
-                
-    #             all_path = os.path.join(
-    #                 feat_path_root,
-    #                 f"{os.path.splitext(cnt_name)[0]}_residuals_all.pkl"
-    #             )
-    #             os.makedirs(os.path.dirname(all_path), exist_ok=True)
-    #             with open(all_path, "wb") as f:
-    #                 pickle.dump(residuals_all, f)
-                
-    #             base_path = os.path.splitext(all_path)[0]
-    #             #visualize_cnt_high_freq_overlay(residuals_all, base_img=init_cnt, save_path=base_path + "_hf_overlay.png")
-
-
-    #             cnt_feat = copy.deepcopy(feat_maps)
-    #             with open(cnt_feat_name, 'wb') as f:
-    #                 pickle.dump(cnt_feat, f)
-    #             print(f"Saved content feature: {cnt_feat_name}")
-    # else:
-    #     print("No content images provided or path does not exist. Skipping content inversion.")
+        reset_feat_maps_buffer()
+        init_cnt = load_img(cnt_path, target_h=opt.H, target_w=opt.W).to(device)
+        init_cnt_latent = model.get_first_stage_encoding(model.encode_first_stage(init_cnt))
+        residuals_all = {}
+        cnt_z_enc, _ = sampler.encode_ddim(
+            init_cnt_latent.clone(),
+            num_steps=ddim_inversion_steps,
+            unconditional_conditioning=uc,
+            end_step=time_idx_dict[ddim_inversion_steps - 1 - start_step],
+            callback_ddim_timesteps=save_feature_timesteps,
+            img_callback=residual_injection_callback
+        )
+        with open(cnt_feat_name, 'wb') as f:
+            pickle.dump(copy.deepcopy(feat_maps), f)
+        print(f"Saved content feature: {cnt_feat_name}")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,82 @@
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/torchmetrics/utilities/imports.py:21: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Global seed set to 22
+Runtime resolution for precompute: H=768, W=512
+Loading model from /PROJECT/0325120118_A/sd_model/model.ckpt
+Global Step: 470000
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/urllib3/util/ssl_.py:260: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+  context = SSLContext(ssl_version or PROTOCOL_TLS)
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/urllib3/connection.py:407: DeprecationWarning: ssl.match_hostname() is deprecated
+  match_hostname(cert, asserted_hostname)
+Set gen_pkl=True for input_blocks.1.1.transformer_blocks.0.attn1
+Set gen_pkl=True for input_blocks.1.1.transformer_blocks.0.attn2
+Set gen_pkl=True for input_blocks.2.1.transformer_blocks.0.attn1
+Set gen_pkl=True for input_blocks.2.1.transformer_blocks.0.attn2
+Set gen_pkl=True for input_blocks.4.1.transformer_blocks.0.attn1
+Set gen_pkl=True for input_blocks.4.1.transformer_blocks.0.attn2
+Set gen_pkl=True for input_blocks.5.1.transformer_blocks.0.attn1
+Set gen_pkl=True for input_blocks.5.1.transformer_blocks.0.attn2
+Set gen_pkl=True for input_blocks.7.1.transformer_blocks.0.attn1
+Set gen_pkl=True for input_blocks.7.1.transformer_blocks.0.attn2
+Set gen_pkl=True for input_blocks.8.1.transformer_blocks.0.attn1
+Set gen_pkl=True for input_blocks.8.1.transformer_blocks.0.attn2
+Set gen_pkl=True for middle_block.1.transformer_blocks.0.attn1
+Set gen_pkl=True for middle_block.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.3.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.3.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.4.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.4.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.5.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.5.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.6.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.6.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.7.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.7.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.8.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.8.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.9.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.9.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.10.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.10.1.transformer_blocks.0.attn2
+Set gen_pkl=True for output_blocks.11.1.transformer_blocks.0.attn1
+Set gen_pkl=True for output_blocks.11.1.transformer_blocks.0.attn2
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_001_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_002_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_003_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_005_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_006_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_007_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_008_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_009_sty.pkl
+Loaded input image of size (1024, 1024) from /PROJECT/0325120118_A/dataset/sty/arsty/ar_style_010.jpg
+Running DDIM inversion with 50 timesteps
+DDIM Inversion:   0%|          | 0/50 [00:00<?, ?it/s]Selected timesteps for ddim sampler: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+DDIM Inversion:   4%|▍         | 2/50 [00:00<00:02, 16.24it/s]DDIM Inversion:  10%|█         | 5/50 [00:00<00:02, 20.17it/s]DDIM Inversion:  16%|█▌        | 8/50 [00:00<00:02, 20.09it/s]DDIM Inversion:  22%|██▏       | 11/50 [00:00<00:01, 20.16it/s]DDIM Inversion:  28%|██▊       | 14/50 [00:00<00:01, 20.16it/s]DDIM Inversion:  34%|███▍      | 17/50 [00:00<00:01, 19.40it/s]DDIM Inversion:  38%|███▊      | 19/50 [00:00<00:01, 18.99it/s]DDIM Inversion:  42%|████▏     | 21/50 [00:01<00:01, 17.97it/s]DDIM Inversion:  46%|████▌     | 23/50 [00:01<00:01, 16.82it/s]DDIM Inversion:  50%|█████     | 25/50 [00:01<00:01, 16.05it/s]DDIM Inversion:  54%|█████▍    | 27/50 [00:01<00:01, 15.61it/s]DDIM Inversion:  58%|█████▊    | 29/50 [00:01<00:01, 15.29it/s]DDIM Inversion:  62%|██████▏   | 31/50 [00:01<00:01, 15.12it/s]DDIM Inversion:  66%|██████▌   | 33/50 [00:01<00:01, 15.00it/s]DDIM Inversion:  70%|███████   | 35/50 [00:02<00:01, 14.85it/s]DDIM Inversion:  74%|███████▍  | 37/50 [00:02<00:00, 14.71it/s]DDIM Inversion:  78%|███████▊  | 39/50 [00:02<00:00, 14.66it/s]DDIM Inversion:  82%|████████▏ | 41/50 [00:02<00:00, 14.41it/s]DDIM Inversion:  86%|████████▌ | 43/50 [00:02<00:00, 14.09it/s]DDIM Inversion:  90%|█████████ | 45/50 [00:02<00:00, 13.53it/s]DDIM Inversion:  94%|█████████▍| 47/50 [00:02<00:00, 13.89it/s]DDIM Inversion:  98%|█████████▊| 49/50 [00:03<00:00, 13.76it/s]DDIM Inversion: 100%|██████████| 50/50 [00:03<00:00, 15.86it/s]
+Saved style feature: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_010_sty.pkl
+Loaded input image of size (1024, 1024) from /PROJECT/0325120118_A/dataset/sty/arsty/ar_style_011.jpg
+Running DDIM inversion with 50 timesteps
+DDIM Inversion:   0%|          | 0/50 [00:00<?, ?it/s]Selected timesteps for ddim sampler: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+DDIM Inversion:   4%|▍         | 2/50 [00:00<00:02, 19.34it/s]DDIM Inversion:  10%|█         | 5/50 [00:00<00:02, 18.51it/s]DDIM Inversion:  16%|█▌        | 8/50 [00:00<00:02, 19.70it/s]DDIM Inversion:  22%|██▏       | 11/50 [00:00<00:01, 19.96it/s]DDIM Inversion:  26%|██▌       | 13/50 [00:00<00:01, 19.42it/s]DDIM Inversion:  30%|███       | 15/50 [00:00<00:01, 19.03it/s]DDIM Inversion:  34%|███▍      | 17/50 [00:00<00:01, 18.75it/s]DDIM Inversion:  38%|███▊      | 19/50 [00:01<00:01, 18.26it/s]DDIM Inversion:  42%|████▏     | 21/50 [00:01<00:01, 16.50it/s]DDIM Inversion:  46%|████▌     | 23/50 [00:01<00:01, 15.17it/s]DDIM Inversion:  50%|█████     | 25/50 [00:01<00:01, 15.50it/s]DDIM Inversion:  54%|█████▍    | 27/50 [00:01<00:01, 15.42it/s]DDIM Inversion:  58%|█████▊    | 29/50 [00:01<00:01, 16.45it/s]DDIM Inversion:  64%|██████▍   | 32/50 [00:01<00:00, 18.33it/s]DDIM Inversion:  70%|███████   | 35/50 [00:01<00:00, 18.78it/s]DDIM Inversion:  74%|███████▍  | 37/50 [00:02<00:00, 18.85it/s]DDIM Inversion:  80%|████████  | 40/50 [00:02<00:00, 19.34it/s]DDIM Inversion:  84%|████████▍ | 42/50 [00:02<00:00, 19.18it/s]DDIM Inversion:  90%|█████████ | 45/50 [00:02<00:00, 19.62it/s]DDIM Inversion:  96%|█████████▌| 48/50 [00:02<00:00, 20.39it/s]DDIM Inversion: 100%|██████████| 50/50 [00:02<00:00, 18.42it/s]
+Saved style feature: /PROJECT/0325120118_A/precomputed_feats_k/768x512/ar_style_011_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/gleaners_style_001_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/gleaners_style_004_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/marlyn_monroe_style_001_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/marlyn_monroe_style_004_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/minions_style_001_sty.pkl
+Precomputed style feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/minions_style_002_sty.pkl
+Precomputed content feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/gleaners_cnt.pkl
+Precomputed content feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/marlyn_monroe_cnt.pkl
+Precomputed content feature exists: /PROJECT/0325120118_A/precomputed_feats_k/768x512/minions_cnt.pkl

@@ -82,7 +82,6 @@ def get_activations(files, model, batch_size=50, device='cpu', num_workers=1):
 
 
 def compute_frechet_distance(mu1, sigma1, mu2, sigma2, eps=1e-6):
-    # 생성 이미지, 실제 이미지의 통계를 이용해 FID 계산 (작을수록 두 분포가 가까움)
     """Numpy implementation of the Frechet Distance.
     
     Args:
@@ -110,8 +109,8 @@ def compute_frechet_distance(mu1, sigma1, mu2, sigma2, eps=1e-6):
     diff = mu1 - mu2
 
     # Product might be almost singular
-    covmean, _ = linalg.sqrtm(sigma1.dot(sigma2), disp=False)  #행렬곱의 행렬제곱근 
-    if not np.isfinite(covmean).all(): # covmean에 NaN/Inf가 있다면,
+    covmean, _ = linalg.sqrtm(sigma1.dot(sigma2), disp=False)
+    if not np.isfinite(covmean).all():
         msg = ('fid calculation produces singular product; '
                'adding %s to diagonal of cov estimates') % eps
         print(msg)
@@ -145,27 +144,44 @@ def compute_activation_statistics(files, model, batch_size=50, device='cpu', num
         
     """
     act = get_activations(files, model, batch_size, device, num_workers)
-    mu = np.mean(act, axis=0)  #평균
-    sigma = np.cov(act, rowvar=False)  #공분산
+    mu = np.mean(act, axis=0)
+    sigma = np.cov(act, rowvar=False)
     return mu, sigma
 
 
+# def get_image_paths(path, sort=False):
+#     """Returns the paths of the images in the specified directory, filtered by allowed file extensions.
+
+#     Args:
+#         path (str): Path to image directory.
+#         sort (bool): Sort paths alphanumerically.
+
+#     Returns:
+#         (list): List of image paths with allowed file extensions.
+
+#     """
+#     paths = []
+#     for extension in ALLOWED_IMAGE_EXTENSIONS:
+#         paths.extend(glob.glob(os.path.join(path, f'*.{extension}')))
+#     if sort:
+#         paths.sort()
+#     return paths
+import re
+import os
+import glob
+
+def get_content_index_key(path):
+    filename = os.path.basename(path)
+    # 맨 처음 나오는 숫자만 추출
+    first_number = re.search(r'\d+', filename).group()
+    return int(first_number)
+
 def get_image_paths(path, sort=False):
-    """Returns the paths of the images in the specified directory, filtered by allowed file extensions.
-
-    Args:
-        path (str): Path to image directory.
-        sort (bool): Sort paths alphanumerically.
-
-    Returns:
-        (list): List of image paths with allowed file extensions.
-
-    """
     paths = []
     for extension in ALLOWED_IMAGE_EXTENSIONS:
         paths.extend(glob.glob(os.path.join(path, f'*.{extension}')))
     if sort:
-        paths.sort()
+        paths.sort(key=get_content_index_key)  # content 번호 기준 정렬
     return paths
 
 def compute_fid(path_to_stylized, path_to_style, batch_size, device, num_workers=1):
@@ -193,16 +209,14 @@ def compute_fid(path_to_stylized, path_to_style, batch_size, device, num_workers
     stylized_image_paths = get_image_paths(path_to_stylized)
     style_image_paths = get_image_paths(path_to_style)
 
-    mu1, sigma1 = compute_activation_statistics(stylized_image_paths, model, batch_size, device, num_workers) #stylized image 전체 집합
-    mu2, sigma2 = compute_activation_statistics(style_image_paths, model, batch_size, device, num_workers) #style 이미지 전체 집합 
+    mu1, sigma1 = compute_activation_statistics(stylized_image_paths, model, batch_size, device, num_workers)
+    mu2, sigma2 = compute_activation_statistics(style_image_paths, model, batch_size, device, num_workers)
     
     fid_value = compute_frechet_distance(mu1, sigma1, mu2, sigma2)
     return fid_value
 
 
 def compute_fid_infinity(path_to_stylized, path_to_style, batch_size, device, num_points=15, num_workers=1):
-    # FID는 샘플 개수가 커질수록 안정적이지만 샘플 수가 적으면 편향이 생김 > FID의 샘플 수 무한대 극한값 추정해서 사용 
-    # 샘플 수가 충분히 많았다면 얻을 수 있는 FID 예측
     """Computes the FID infinity for the given paths.
 
     Args:
@@ -228,17 +242,15 @@ def compute_fid_infinity(path_to_stylized, path_to_style, batch_size, device, nu
     stylized_image_paths = get_image_paths(path_to_stylized)
     style_image_paths = get_image_paths(path_to_style)
 
-    #stylized, style 이미지의 개수가 같아야 함
     assert len(stylized_image_paths) == len(style_image_paths), \
            f'Number of stylized images and number of style images must be equal.({len(stylized_image_paths)},{len(style_image_paths)})'
 
-    # 결과 shape : (num_images, feature_dim)
     activations_stylized = get_activations(stylized_image_paths, model, batch_size, device, num_workers)
     activations_style = get_activations(style_image_paths, model, batch_size, device, num_workers)
     activation_idcs = np.arange(activations_stylized.shape[0])
 
     fids = []
-    # 샘플 개수를 5000 ~ 전체 이미지 개수까지 설정하고 그때마다 무작위 subset을 뽑아 FID 계산
+    
     fid_batches = np.linspace(start=5000, stop=len(stylized_image_paths), num=num_points).astype('int32')
     
     for fid_batch_size in fid_batches:
@@ -253,9 +265,7 @@ def compute_fid_infinity(path_to_stylized, path_to_style, batch_size, device, nu
         
         fid_value = compute_frechet_distance(mu_style, sigma_style, mu_stylized, sigma_stylized)
         fids.append(fid_value)
-    # 직선 외삽으로 FID 추정 
-    # 경험적으로 FID(N)은 1/N에 대해 거의 선형적으로 감소 -> (1/N, FID(N))의 데이터를 선형회귀
-    # 1/N -> 0, (N>무한대) 일 때의 절편 = FID 무한대의 값
+
     fids = np.array(fids).reshape(-1, 1)
     reg = LinearRegression().fit(1 / fid_batches.reshape(-1, 1), fids)
     fid_infinity = reg.predict(np.array([[0]]))[0,0]
@@ -264,7 +274,6 @@ def compute_fid_infinity(path_to_stylized, path_to_style, batch_size, device, nu
 
 
 def compute_content_distance(path_to_stylized, path_to_content, batch_size, content_metric='lpips', device='cuda', num_workers=1, gray=False):
-    # content preservation
     """Computes the distance for the given paths.
 
     Args:
@@ -281,7 +290,6 @@ def compute_content_distance(path_to_stylized, path_to_content, batch_size, cont
     device = torch.device('cuda') if device == 'cuda' and torch.cuda.is_available() else torch.device('cpu')
 
     # Sort paths in order to match up the stylized images with the corresponding content image
-    # 같은 인덱스가 같은 쌍이 되도록 가져옴
     stylized_image_paths = get_image_paths(path_to_stylized, sort=True)
     content_image_paths = get_image_paths(path_to_content, sort=True)
 
@@ -295,7 +303,6 @@ def compute_content_distance(path_to_stylized, path_to_content, batch_size, cont
         content_transforms = Compose([Resize(512),
         ToTensor()])
     
-    # stylized, content를 같은 순서로 DataLoader에 넣고 배치 단위로 pair를 뽑을 수 있도록 준비
     dataset_stylized = ImagePathDataset(stylized_image_paths, transforms=content_transforms)
     dataloader_stylized = torch.utils.data.DataLoader(dataset_stylized,
                                                       batch_size=batch_size,
@@ -313,15 +320,13 @@ def compute_content_distance(path_to_stylized, path_to_content, batch_size, cont
     metric_list = ['alexnet', 'ssim', 'ms-ssim']
     if content_metric in metric_list:
         metric = image_metrics.Metric(content_metric).to(device)
-    elif content_metric == 'lpips': # 인간의 지각과 유사
+    elif content_metric == 'lpips':
         metric = image_metrics.LPIPS().to(device)
     elif content_metric == 'vgg':
         metric = image_metrics.LPIPS_vgg().to(device)
     else:
         raise ValueError(f'Invalid content metric: {content_metric}')
 
-    # 각 배치마다 콘텐츠 유사도 계산, 전체 평균을 내서 최종 콘텐츠 거리 반환
-    # stylized, content 1:1 매칭 시켜 평균 유사도 측정 (낮을수록 좋음)
     dist_sum = 0.0
     N = 0
     pbar = tqdm(total=len(stylized_image_paths))
@@ -338,7 +343,6 @@ def compute_content_distance(path_to_stylized, path_to_content, batch_size, cont
     return dist_sum / N
 
 def compute_patch_simi(path_to_stylized, path_to_content, batch_size, device, num_workers=1):
-    # stylized, content 사이 패치 단위 유사도 계산 
     """Computes the distance for the given paths.
 
     Args:
@@ -355,7 +359,6 @@ def compute_patch_simi(path_to_stylized, path_to_content, batch_size, device, nu
     device = torch.device('cuda') if device == 'cuda' and torch.cuda.is_available() else torch.device('cpu')
 
     # Sort paths in order to match up the stylized images with the corresponding content image
-    # 같은 인덱스의 stylized image, content image가 짝을 이루도록 정렬
     stylized_image_paths = get_image_paths(path_to_stylized, sort=True)
     content_image_paths = get_image_paths(path_to_content, sort=True)
 
@@ -363,7 +366,7 @@ def compute_patch_simi(path_to_stylized, path_to_content, batch_size, device, nu
            'Number of stylized images and number of content images must be equal.'
 
     style_transforms = ToTensor()
-    # 한 번에 같은 인덱스의 이미지 쌍을 가져옴
+    
     dataset_stylized = ImagePathDataset(stylized_image_paths, transforms=style_transforms)
     dataloader_stylized = torch.utils.data.DataLoader(dataset_stylized,
                                                       batch_size=batch_size,
@@ -393,10 +396,9 @@ def compute_patch_simi(path_to_stylized, path_to_content, batch_size, device, nu
 
     pbar.close()
 
-    return dist_sum / N # 전체 이미지 쌍의 평균 거리 (값이 작을수록 보존이 잘 됨)
+    return dist_sum / N
 
 def compute_art_fid(path_to_stylized, path_to_style, path_to_content, batch_size, device, mode='art_fid_inf', content_metric='lpips', num_workers=1):
-    # ArtFID = (content distance + 1) x (FID + 1)
     """Computes the FID for the given paths.
 
     Args:
@@ -412,25 +414,25 @@ def compute_art_fid(path_to_stylized, path_to_style, path_to_content, batch_size
         (float) ArtFID value.
     """
     print('Compute FID value...')
-    if mode == 'art_fid_inf': # N > 무한대로 보정된 FID
+    if mode == 'art_fid_inf':
         fid_value = compute_fid_infinity(path_to_stylized, path_to_style, batch_size, device, num_workers)
-    elif mode == 'art_fid': # 일반 FID
+    elif mode == 'art_fid':
         fid_value = compute_fid(path_to_stylized, path_to_style, batch_size, device, num_workers)
-    elif mode == 'style_loss': # 스타일 로스 기반
+    elif mode == 'style_loss':
         fid_value = compute_style_loss(path_to_stylized, path_to_style, batch_size, device, num_workers)
-    else: # gram matrix 기반 유사도
+    else:
         fid_value = compute_gram_loss(path_to_stylized, path_to_style, batch_size, device, num_workers)
     
     print('Compute content distance...')
     cnt_value = compute_content_distance(path_to_stylized, path_to_content, batch_size, content_metric, device, num_workers)
     gray_cnt_value = compute_content_distance(path_to_stylized, path_to_content, batch_size, content_metric, device, num_workers, gray=True)
 
-    art_fid_value = (cnt_value + 1) * (fid_value + 1)  #+1은 아주 작은 값이 곱해지지 않도록 안정화 
+    art_fid_value = (cnt_value + 1) * (fid_value + 1)
     # fid_value = f'{fid_value.item():.4f}'
     # cnt_value = f'{content_dist.item():.4f}'
     # gray_cnt_value = f'{gray_content_dist.item():.4f}'
     # art_fid_value = (cnt_value + 1) * (fid_value + 1)
-    return art_fid_value.item(), fid_value.item(), cnt_value.item(), gray_cnt_value.item(), # 낮을수록 좋음
+    return art_fid_value.item(), fid_value.item(), cnt_value.item(), gray_cnt_value.item(), 
 
 def compute_cfsd(path_to_stylized, path_to_content, batch_size, device, num_workers=1):
     """Computes CFSD for the given paths.

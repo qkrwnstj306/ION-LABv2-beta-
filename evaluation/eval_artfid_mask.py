@@ -259,7 +259,7 @@ def compute_fid(path_to_stylized, path_to_style, batch_size, device, num_workers
     ckpt_file = utils.download(CKPT_URL)
     ckpt = torch.load(ckpt_file, map_location=device)
     
-    model = inception_mask.Inception3().to(device)
+    model = inception_mask.Inception3().to(device)#mask 버전 inception파일 불러오기
     model.load_state_dict(ckpt, strict=False)
     model.eval()
     
@@ -273,7 +273,7 @@ def compute_fid(path_to_stylized, path_to_style, batch_size, device, num_workers
     return fid_value
 
 
-def compute_fid_infinity(path_to_stylized, path_to_style, mask_path, batch_size, device, num_points=15, num_workers=1):#mask넣어주기
+def compute_fid_infinity(path_to_stylized, path_to_style, mask_path, batch_size, device, num_points=15, num_workers=1, back=False):#mask넣어주기
     """Computes the FID infinity for the given paths.
 
     Args:
@@ -304,10 +304,9 @@ def compute_fid_infinity(path_to_stylized, path_to_style, mask_path, batch_size,
            f'Number of stylized images and number of style images must be equal.({len(stylized_image_paths)},{len(style_image_paths)})'
 
 #######char와 back일때 다르게 인자 주기
-    # activations_stylized = get_activations_w_mask(stylized_image_paths, model, mask_image_paths, batch_size, device, num_workers)#stylized에만 mask 넣어주기, char
-    activations_stylized = get_activations_w_mask(stylized_image_paths, model, mask_image_paths, batch_size, device, num_workers, back=True)#stylized에만 mask 넣어주기, back
-#######
-    
+    activations_stylized = get_activations_w_mask(stylized_image_paths, model, mask_image_paths, batch_size, device, num_workers, back=back)#stylized에만 mask 넣어주기, char or back
+####### -> True면 background mask, False면 character mask
+
     activations_style = get_activations(style_image_paths, model, batch_size, device, num_workers)
     activation_idcs = np.arange(activations_stylized.shape[0])
 
@@ -460,7 +459,7 @@ def compute_patch_simi(path_to_stylized, path_to_content, batch_size, device, nu
 
     return dist_sum / N
 
-def compute_art_fid(path_to_stylized, path_to_style, path_to_content, mask_path, batch_size, device, mode='art_fid_inf', content_metric='lpips', num_workers=1):#mask넣어주기
+def compute_art_fid(path_to_stylized, path_to_style, path_to_content, mask_path, batch_size, device, mode='art_fid_inf', content_metric='lpips', num_workers=1, back=False):#mask넣어주기
     """Computes the FID for the given paths.
 
     Args:
@@ -477,7 +476,7 @@ def compute_art_fid(path_to_stylized, path_to_style, path_to_content, mask_path,
     """
     print('Compute FID value...')
     if mode == 'art_fid_inf':
-        fid_value = compute_fid_infinity(path_to_stylized, path_to_style, mask_path, batch_size, device, num_workers)#mask넣어주기
+        fid_value = compute_fid_infinity(path_to_stylized, path_to_style, mask_path, batch_size, device, num_workers, back=back)#mask넣어주기
     elif mode == 'art_fid':
         fid_value = compute_fid(path_to_stylized, path_to_style, batch_size, device, num_workers)
     elif mode == 'style_loss':
@@ -526,7 +525,9 @@ def main():
     parser.add_argument('--cnt', type=str, required=True, help='Path to content images.')
     parser.add_argument('--tar', type=str, required=True, help='Path to stylized images.')
     parser.add_argument('--mask', type=str, required=True, help='Path to mask images.') #mask넣어주기
+    parser.add_argument('--back', type=str, default='False', help='If True, use background mask. If False, use character mask.') #char or back
     args = parser.parse_args()
+    back_flag = args.back.lower() == 'true'
 
     artfid, fid, lpips, lpips_gray = compute_art_fid(args.tar,
                                                     args.sty,
@@ -536,7 +537,9 @@ def main():
                                                     args.device,
                                                     args.mode,
                                                     args.content_metric,
-                                                    args.num_workers)
+                                                    args.num_workers,
+                                                    back_flag#char or back
+                                                    )
 
     # cfsd = compute_cfsd(args.tar,
     #                     args.cnt,

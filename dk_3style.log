@@ -1,0 +1,664 @@
+nohup: ignoring input
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/torchmetrics/utilities/imports.py:21: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Global seed set to 22
+Output path: /PROJECT/0325120118_A/ION-LAB/dk_0303_3style
+Runtime resolution: H=512, W=512
+Loading model from /PROJECT/0325120118_A/sd_model/model.ckpt
+Global Step: 470000
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/urllib3/util/ssl_.py:260: DeprecationWarning: ssl.PROTOCOL_TLS is deprecated
+  context = SSLContext(ssl_version or PROTOCOL_TLS)
+/data/rntierdata/repo/30d014a2-853f-56fb-aedb-c192074c7997/default/home/hyeryung.jang/miniconda3/envs/StyleID/lib/python3.10/site-packages/urllib3/connection.py:407: DeprecationWarning: ssl.match_hostname() is deprecated
+  match_hostname(cert, asserted_hostname)
+DDIM timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381 401 421 441 461 481 501 521 541 561 581 601 621 641 661 681 701
+ 721 741 761 781 801 821 841 861 881 901 921 941 961 981]
+[WARN] Content image not found (line 1081): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1082): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1083): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1084): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1085): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1086): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1087): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1088): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1089): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1090): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1091): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1092): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1093): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1094): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1095): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1096): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1097): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1098): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1099): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1100): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1101): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1102): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1103): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1104): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1105): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1106): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1107): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1108): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1109): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1110): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1111): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1112): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1113): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1114): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1115): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1116): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1117): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1118): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1119): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1120): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1121): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1122): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1123): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1124): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1125): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1126): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1127): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1128): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1129): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1130): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1131): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1132): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1133): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1134): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1135): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1136): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1137): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1138): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1139): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1140): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1141): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1142): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1143): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1144): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1145): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1146): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1147): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1148): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1149): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1150): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1151): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1152): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1153): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1154): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1155): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1156): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1157): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1158): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1159): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1160): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1161): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1162): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1163): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1164): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1165): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1166): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1167): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1168): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1169): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1170): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1171): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1172): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1173): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1174): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1175): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1176): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1177): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1178): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1179): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1180): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1181): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1182): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1183): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1184): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1185): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1186): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1187): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1188): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1189): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1190): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1191): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1192): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1193): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1194): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1195): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1196): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1197): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1198): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1199): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Content image not found (line 1200): /PROJECT/0325120118_A/dataset/cnt_3style/content_010.jpg -> sample skipped
+[WARN] Skipped 120 invalid meta line(s): /PROJECT/0325120118_A/dataset/nstyle_metafile/3style_meta.txt
+Loaded 2280 samples from meta: /PROJECT/0325120118_A/dataset/nstyle_metafile/3style_meta.txt
+Processing image 1/2280
+Iteration 0, CPU RAM: 4190.46 MB
+After loading, CPU RAM: 27295.93 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381]
+Before inference, CPU RAM: 41271.41 MB
+Data shape for DDIM sampling is (1, 4, 64, 64), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]DDIM Sampler:   2%|▏         | 1/50 [00:00<00:13,  3.53it/s]ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:   6%|▌         | 3/50 [00:00<00:06,  6.79it/s]ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  10%|█         | 5/50 [00:00<00:05,  8.21it/s]ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  14%|█▍        | 7/50 [00:00<00:04,  8.99it/s]ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  18%|█▊        | 9/50 [00:01<00:04,  9.44it/s]ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  22%|██▏       | 11/50 [00:01<00:04,  9.70it/s]ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  26%|██▌       | 13/50 [00:01<00:03,  9.87it/s]ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  30%|███       | 15/50 [00:01<00:03, 10.01it/s]ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  34%|███▍      | 17/50 [00:01<00:03, 10.11it/s]ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  38%|███▊      | 19/50 [00:02<00:03, 10.17it/s]ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  42%|████▏     | 21/50 [00:02<00:02, 10.15it/s]DDIM Sampler:  46%|████▌     | 23/50 [00:02<00:02, 10.32it/s]DDIM Sampler:  50%|█████     | 25/50 [00:02<00:02, 10.43it/s]DDIM Sampler:  54%|█████▍    | 27/50 [00:02<00:02, 10.51it/s]DDIM Sampler:  58%|█████▊    | 29/50 [00:02<00:01, 10.57it/s]DDIM Sampler:  62%|██████▏   | 31/50 [00:03<00:01, 10.62it/s]DDIM Sampler:  66%|██████▌   | 33/50 [00:03<00:01, 10.64it/s]DDIM Sampler:  70%|███████   | 35/50 [00:03<00:01, 10.66it/s]DDIM Sampler:  74%|███████▍  | 37/50 [00:03<00:01, 10.68it/s]DDIM Sampler:  78%|███████▊  | 39/50 [00:03<00:01, 10.69it/s]DDIM Sampler:  82%|████████▏ | 41/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  86%|████████▌ | 43/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  90%|█████████ | 45/50 [00:04<00:00, 10.68it/s]DDIM Sampler:  94%|█████████▍| 47/50 [00:04<00:00, 10.69it/s]DDIM Sampler:  98%|█████████▊| 49/50 [00:04<00:00, 10.69it/s]DDIM Sampler: 100%|██████████| 50/50 [00:04<00:00, 10.11it/s]
+Processing image 2/2280
+Iteration 1, CPU RAM: 6802.33 MB
+After loading, CPU RAM: 29849.39 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381]
+Before inference, CPU RAM: 39960.13 MB
+Data shape for DDIM sampling is (1, 4, 64, 64), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]DDIM Sampler:   2%|▏         | 1/50 [00:00<00:04,  9.96it/s]ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:   6%|▌         | 3/50 [00:00<00:04, 10.21it/s]ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  10%|█         | 5/50 [00:00<00:04, 10.26it/s]ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  14%|█▍        | 7/50 [00:00<00:04, 10.28it/s]ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  18%|█▊        | 9/50 [00:00<00:03, 10.28it/s]ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  22%|██▏       | 11/50 [00:01<00:03, 10.29it/s]ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  26%|██▌       | 13/50 [00:01<00:03, 10.30it/s]ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  30%|███       | 15/50 [00:01<00:03, 10.31it/s]ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  34%|███▍      | 17/50 [00:01<00:03, 10.31it/s]ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  38%|███▊      | 19/50 [00:01<00:03, 10.32it/s]ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  42%|████▏     | 21/50 [00:02<00:02, 10.32it/s]DDIM Sampler:  46%|████▌     | 23/50 [00:02<00:02, 10.44it/s]DDIM Sampler:  50%|█████     | 25/50 [00:02<00:02, 10.52it/s]DDIM Sampler:  54%|█████▍    | 27/50 [00:02<00:02, 10.54it/s]DDIM Sampler:  58%|█████▊    | 29/50 [00:02<00:01, 10.59it/s]DDIM Sampler:  62%|██████▏   | 31/50 [00:02<00:01, 10.63it/s]DDIM Sampler:  66%|██████▌   | 33/50 [00:03<00:01, 10.65it/s]DDIM Sampler:  70%|███████   | 35/50 [00:03<00:01, 10.67it/s]DDIM Sampler:  74%|███████▍  | 37/50 [00:03<00:01, 10.69it/s]DDIM Sampler:  78%|███████▊  | 39/50 [00:03<00:01, 10.69it/s]DDIM Sampler:  82%|████████▏ | 41/50 [00:03<00:00, 10.70it/s]DDIM Sampler:  86%|████████▌ | 43/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  90%|█████████ | 45/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  94%|█████████▍| 47/50 [00:04<00:00, 10.71it/s]DDIM Sampler:  98%|█████████▊| 49/50 [00:04<00:00, 10.71it/s]DDIM Sampler: 100%|██████████| 50/50 [00:04<00:00, 10.53it/s]
+Processing image 3/2280
+Iteration 2, CPU RAM: 6807.63 MB
+After loading, CPU RAM: 26995.55 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381]
+Before inference, CPU RAM: 38590.96 MB
+Data shape for DDIM sampling is (1, 4, 64, 64), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:   4%|▍         | 2/50 [00:00<00:04, 10.14it/s]ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:   8%|▊         | 4/50 [00:00<00:04, 10.24it/s]ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  12%|█▏        | 6/50 [00:00<00:04, 10.22it/s]ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  16%|█▌        | 8/50 [00:00<00:04, 10.22it/s]ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  20%|██        | 10/50 [00:00<00:03, 10.22it/s]ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  24%|██▍       | 12/50 [00:01<00:03, 10.26it/s]ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  28%|██▊       | 14/50 [00:01<00:03, 10.26it/s]ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  32%|███▏      | 16/50 [00:01<00:03, 10.27it/s]ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  36%|███▌      | 18/50 [00:01<00:03, 10.28it/s]ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  40%|████      | 20/50 [00:01<00:02, 10.25it/s]ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  44%|████▍     | 22/50 [00:02<00:02, 10.33it/s]DDIM Sampler:  48%|████▊     | 24/50 [00:02<00:02, 10.44it/s]DDIM Sampler:  52%|█████▏    | 26/50 [00:02<00:02, 10.52it/s]DDIM Sampler:  56%|█████▌    | 28/50 [00:02<00:02, 10.58it/s]DDIM Sampler:  60%|██████    | 30/50 [00:02<00:01, 10.62it/s]DDIM Sampler:  64%|██████▍   | 32/50 [00:03<00:01, 10.65it/s]DDIM Sampler:  68%|██████▊   | 34/50 [00:03<00:01, 10.67it/s]DDIM Sampler:  72%|███████▏  | 36/50 [00:03<00:01, 10.68it/s]DDIM Sampler:  76%|███████▌  | 38/50 [00:03<00:01, 10.69it/s]DDIM Sampler:  80%|████████  | 40/50 [00:03<00:00, 10.69it/s]DDIM Sampler:  84%|████████▍ | 42/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  88%|████████▊ | 44/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  92%|█████████▏| 46/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  96%|█████████▌| 48/50 [00:04<00:00, 10.65it/s]DDIM Sampler: 100%|██████████| 50/50 [00:04<00:00, 10.67it/s]DDIM Sampler: 100%|██████████| 50/50 [00:04<00:00, 10.50it/s]
+Processing image 4/2280
+Iteration 3, CPU RAM: 6807.88 MB
+After loading, CPU RAM: 26999.74 MB
+Content injection schedule timesteps: [  1  21  41  61  81 101 121 141 161 181 201 221 241 261 281 301 321 341
+ 361 381]
+Before inference, CPU RAM: 38550.24 MB
+Data shape for DDIM sampling is (1, 4, 64, 64), eta 0.0
+Running DDIM Sampling with 50 timesteps
+DDIM Sampler:   0%|          | 0/50 [00:00<?, ?it/s]DDIM Sampler:   2%|▏         | 1/50 [00:00<00:04,  9.95it/s]ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=1, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=21, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:   6%|▌         | 3/50 [00:00<00:04, 10.17it/s]ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=41, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=61, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  10%|█         | 5/50 [00:00<00:04, 10.23it/s]ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=81, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=101, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  14%|█▍        | 7/50 [00:00<00:04, 10.26it/s]ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=121, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=141, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  18%|█▊        | 9/50 [00:00<00:03, 10.27it/s]ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=161, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=181, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  22%|██▏       | 11/50 [00:01<00:03, 10.28it/s]ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=201, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=221, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  26%|██▌       | 13/50 [00:01<00:03, 10.29it/s]ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=241, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=261, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  30%|███       | 15/50 [00:01<00:03, 10.30it/s]ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=281, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=301, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  34%|███▍      | 17/50 [00:01<00:03, 10.30it/s]ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=321, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=341, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  38%|███▊      | 19/50 [00:01<00:03, 10.28it/s]ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=361, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_6_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_7_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_8_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_9_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_10_cnt_h: <class 'torch.Tensor'>
+ratio = 0.3, [DEBUG] h_cnt type at t=381, key=output_block_11_cnt_h: <class 'torch.Tensor'>
+DDIM Sampler:  42%|████▏     | 21/50 [00:02<00:02, 10.29it/s]DDIM Sampler:  46%|████▌     | 23/50 [00:02<00:02, 10.42it/s]DDIM Sampler:  50%|█████     | 25/50 [00:02<00:02, 10.51it/s]DDIM Sampler:  54%|█████▍    | 27/50 [00:02<00:02, 10.57it/s]DDIM Sampler:  58%|█████▊    | 29/50 [00:02<00:01, 10.61it/s]DDIM Sampler:  62%|██████▏   | 31/50 [00:02<00:01, 10.64it/s]DDIM Sampler:  66%|██████▌   | 33/50 [00:03<00:01, 10.67it/s]DDIM Sampler:  70%|███████   | 35/50 [00:03<00:01, 10.68it/s]DDIM Sampler:  74%|███████▍  | 37/50 [00:03<00:01, 10.69it/s]DDIM Sampler:  78%|███████▊  | 39/50 [00:03<00:01, 10.70it/s]DDIM Sampler:  82%|████████▏ | 41/50 [00:03<00:00, 10.70it/s]DDIM Sampler:  86%|████████▌ | 43/50 [00:04<00:00, 10.71it/s]DDIM Sampler:  90%|█████████ | 45/50 [00:04<00:00, 10.70it/s]DDIM Sampler:  94%|█████████▍| 47/50 [00:04<00:00, 10.71it/s]DDIM Sampler:  98%|█████████▊| 49/50 [00:04<00:00, 10.71it/s]DDIM Sampler: 100%|██████████| 50/50 [00:04<00:00, 10.52it/s]
+Processing image 5/2280
+Iteration 4, CPU RAM: 6808.04 MB

@@ -35,7 +35,7 @@ def high_freq_filter(h, radius_ratio=0.5):
 
 # 01/16 예령 수정 
 # 시작, 끝 timestep 인덱스로 지정
-def make_content_injection_schedule(ddim_timesteps, start_idx=0, end_idx=50):
+def make_content_injection_schedule(ddim_timesteps, start_idx=0, end_idx=20):
     return ddim_timesteps[start_idx : end_idx]
 
 
@@ -90,10 +90,10 @@ def patch_decoder_resblocks_h_and_cnt_hf(unet, schedule, residuals_all, ratio=0.
             # 12/10 h_cnt_hf 안 더할 때 확인하기 위해 코드 수정
             if h_cnt is not None:
                 if ratio == 0:
-                    #print(f"ratio = {ratio}, not add high freq")
+                    print(f"ratio = {ratio}, not add high freq")
                     out_res = self.out_skip + self.out_h
                 else:
-                    #print(f"[DEBUG] h_cnt type at t={t}, key={key_h}:", type(h_cnt))
+                    print(f"ratio = {ratio}, [DEBUG] h_cnt type at t={t}, key={key_h}:", type(h_cnt))
                     h_cnt_hf = high_freq_filter(h_cnt, radius_ratio=ratio)
                     out_res = self.out_skip + self.out_h + h_cnt_hf
                     del h_cnt_hf
